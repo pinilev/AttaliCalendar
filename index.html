@@ -1,1304 +1,1027 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>לוח שנה עברי - תשפ"ז</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='18' width='80' height='75' rx='14' fill='%232563eb'/><rect x='28' y='8' width='12' height='20' rx='6' fill='%23ea580c'/><rect x='60' y='8' width='12' height='20' rx='6' fill='%23ea580c'/><rect x='20' y='36' width='60' height='50' rx='6' fill='%23ffffff'/><rect x='26' y='42' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='43' y='42' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='60' y='42' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='26' y='56' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='43' y='56' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='60' y='56' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='26' y='70' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='43' y='70' width='14' height='10' rx='2' fill='%23ea580c'/><rect x='60' y='70' width='14' height='10' rx='2' fill='%23ea580c'/></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=SBL+Hebrew&display=swap" rel="stylesheet">
+    <title>הספרייה הביתית שלי</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;14&#39; fill=&#39;%23881337&#39;/%3E%3Cpath d=&#39;M16 19c5 0 11 1.8 16 5.2C37 20.8 43 19 48 19v26c-5 0-11 1.8-16 5-5-3.2-11-5-16-5V19z&#39; fill=&#39;%23ffffff&#39;/%3E%3Cpath d=&#39;M32 24.2V50&#39; stroke=&#39;%23881337&#39; stroke-width=&#39;2.5&#39; stroke-linecap=&#39;round&#39;/%3E%3Cpath d=&#39;M21 26h6M21 32h6M37 26h6M37 32h6&#39; stroke=&#39;%23fecdd3&#39; stroke-width=&#39;2.2&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
+    <!-- טעינת Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופן Heebo המותאם לעברית -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- טעינת html2pdf ליצירת קובץ PDF עם תמיכה בעברית -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        :root {
-            --primary-color: #004494;
-            --shabbat-bg: #f0f7ff;
-            --holiday-color: #c52222;
-            --border-color: #c9c9c9;
-            --memorial-color: #1e293b;
-            --anniversary-color: #6b21a8;
-            --birthday-color: #047857;
-            --quote-bg: #f8fafc;
-            --quote-border: #004494;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #e9ecef;
-            margin: 0;
-            padding: 0;
-            color: #333;
+            font-family: 'Heebo', sans-serif;
+            background-color: #f6f3f2;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(136, 19, 55, 0.07) 0px, transparent 50%),
+                radial-gradient(at 85% 90%, rgba(120, 113, 108, 0.08) 0px, transparent 50%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(168, 162, 158, 0.12) 31px,
+                    rgba(168, 162, 158, 0.12) 32px
+                );
+            background-attachment: fixed;
+            font-size: 13.5px;
         }
-
-        @page {
-            size: A4 landscape;
-            margin: 0;
+        /* עיצוב מותאם לפס הגלילה */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            background-color: #e9ecef;
-            height: 100%;
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
         }
-
-        /* Quick Navigation Bar */
-        .jump-nav {
-            background-color: #1e293b;
-            color: white;
-            padding: 8px 16px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            flex-wrap: wrap;
-        }
-
-        .jump-nav span {
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        .jump-buttons {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .jump-btn {
-            background-color: #334155;
-            color: #e2e8f0;
-            border: 1px solid #475569;
-            padding: 4px 10px;
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
             border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s;
         }
-
-        .jump-btn:hover {
-            background-color: #004494;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        .jump-btn.active {
-            background-color: #2563eb;
-            color: #fff;
-            border-color: #60a5fa;
-        }
-
-        #calendar-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            padding: 20px 0;
-        }
-
-        .calendar-page {
-            background: #fff;
-            width: 29.7cm;
-            height: 21cm;
-            max-height: 21cm;
-            margin: 0 auto;
-            padding: 0.25cm 0.4cm;
-            box-sizing: border-box;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            scroll-margin-top: 60px;
-        }
-
-        /* עמוד ריק להפרדה בין החודשים */
-        .blank-page {
-            background: #ffffff;
-            width: 29.7cm;
-            height: 21cm;
-            max-height: 21cm;
-            margin: 0 auto;
-            box-sizing: border-box;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* תווית עדינה בתצוגת מסך בלבד (מוסתרת בהדפסה) */
-        .blank-page::after {
-            content: "עמוד ריק להפרדה בין חודשים";
-            color: #cbd5e1;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
-        /* עיצוב לעמוד המכיל תמונה */
-        .blank-page.has-image {
-            padding: 0;
-        }
-
-        .blank-page.has-image::after {
-            content: none !important;
-            display: none !important;
-        }
-
-        .blank-page-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-right: 4px;
-            padding-left: 4px;
-            margin-bottom: 3px;
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 3px;
-            flex-shrink: 0;
-            gap: 12px;
-        }
-
-        .header-title-container {
-            text-align: right;
-            flex-shrink: 0;
-        }
-
-        .page-header h1 {
-            margin: 0 0 2px 0;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-        }
-
-        .month-name {
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .year {
-            color: #c05621;
-            font-size: 0.95rem;
-            font-weight: bold;
-        }
-
-        .page-header .gregorian-months {
-            font-size: 0.58rem;
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        .quote-box {
-            flex: 1;
-            background-color: var(--quote-bg);
-            border: 1px solid #e2e8f0;
-            border-right: 3px solid var(--quote-border);
-            border-radius: 6px;
-            padding: 3px 10px;
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            text-align: center;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-            box-sizing: border-box;
-            max-height: 48px;
-            overflow: hidden;
-            white-space: nowrap;
-            font-family: 'SBL Hebrew', 'Times New Roman', serif;
-        }
-
-        .quote-text {
-            font-size: 1.05rem;
-            color: #0f172a;
-            font-weight: 700;
-            line-height: 1.1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .quote-source {
-            font-size: 0.85rem;
-            color: #475569;
-            font-weight: 600;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .month-symbol-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 3px 8px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-            flex-shrink: 0;
-        }
-
-        .month-symbol-svg {
-            width: 40px;
-            height: 40px;
-            display: block;
-            flex-shrink: 0;
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            grid-template-rows: auto repeat(6, 1fr);
-            flex-grow: 1;
-            border-top: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            position: relative;
-            height: 100%;
-            box-sizing: border-box;
-        }
-
-        .weekday-header {
-            background-color: var(--primary-color);
-            color: white;
-            font-weight: bold;
-            text-align: center;
-            padding: 3px 0;
-            border-left: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.9rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .day-cell {
-            border-left: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            padding: 2px 3px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
-
-        /* היום הנוכחי - מסגרת כחולה בולטת בלבד */
-        .day-cell.today-highlight {
-            outline: 3.5px solid #2563eb !important;
-            outline-offset: -3px;
-            z-index: 10 !important;
-            box-shadow: inset 0 0 12px rgba(37, 99, 235, 0.25), 0 0 10px rgba(37, 99, 235, 0.4);
-            border-radius: 4px;
-            background-color: #eff6ff !important;
-        }
-
-        .today-badge {
-            background-color: #2563eb;
-            color: white;
-            font-size: 0.65rem;
-            font-weight: bold;
-            padding: 1px 5px;
-            border-radius: 3px;
-            line-height: 1.1;
-            display: inline-block;
-        }
-
-        .day-cell.empty {
-            background-color: rgba(249, 249, 249, 0.85);
-        }
-
-        .day-cell.shabbat {
-            background-color: rgba(240, 247, 255, 0.9);
-        }
-
-        .day-cell.shabbat .hebrew-date {
-            color: var(--primary-color);
-        }
-
-        .date-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1px;
-            flex-shrink: 0;
-        }
-
-        .hebrew-date {
-            font-size: 0.95rem;
-            font-weight: bold;
-        }
-
-        .gregorian-date {
-            font-size: 0.7rem;
-            color: #555;
-            font-weight: 600;
-        }
-
-        .holiday {
-            font-size: 0.85rem;
-            color: var(--holiday-color);
-            font-weight: bold;
-            text-align: center;
-            margin-top: 1px;
-            line-height: 1.2;
-            flex-shrink: 0;
-            word-break: normal;
-            overflow-wrap: break-word;
-            white-space: normal;
-        }
-
-        .parasha {
-            font-size: 0.92rem;
-            color: #0b5394;
-            font-weight: bold;
-            text-align: center;
-            margin-top: auto;
-            padding-top: 1px;
-            line-height: 1.2;
-            flex-shrink: 0;
-            word-break: normal;
-            overflow-wrap: break-word;
-            white-space: normal;
-        }
-
-        .events-container {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            margin-top: 1px;
-            overflow: hidden;
-            flex-grow: 1;
-        }
-
-        .event-badge {
-            font-size: 0.8rem;
-            padding: 1px 4px;
-            border-radius: 3px;
-            display: block;
-            font-weight: 700;
-            line-height: 1.2;
-            white-space: normal;
-            word-break: normal;
-            overflow-wrap: break-word;
-            flex-shrink: 0;
-            box-sizing: border-box;
-        }
-
-        .years-count {
-            font-size: 0.7rem;
-            font-weight: 400;
-            opacity: 0.9;
-            margin-right: 2px;
-        }
-
-        .memorial-badge {
-            background-color: #f1f5f9;
-            color: var(--memorial-color);
-            border-right: 3px solid #475569;
-        }
-
-        .anniversary-badge {
-            background-color: #faf5ff;
-            color: var(--anniversary-color);
-            border-right: 3px solid #a855f7;
-        }
-
-        .birthday-badge {
-            background-color: #ecfdf5;
-            color: var(--birthday-color);
-            border-right: 3px solid #10b981;
-        }
-
-        @media print {
-            body {
-                background: none;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .jump-nav {
-                display: none !important;
-            }
-            #calendar-container {
-                gap: 0 !important;
-                padding: 0 !important;
-            }
-            .calendar-page {
-                margin: 0 !important;
-                padding: 0.25cm 0.4cm !important;
-                width: 29.7cm !important;
-                height: 21cm !important;
-                max-height: 21cm !important;
-                box-shadow: none !important;
-                border: none !important;
-                border-radius: 0 !important;
-                page-break-after: always !important;
-                break-after: page !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            .blank-page {
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 29.7cm !important;
-                height: 21cm !important;
-                max-height: 21cm !important;
-                box-shadow: none !important;
-                border: none !important;
-                border-radius: 0 !important;
-                page-break-after: always !important;
-                break-after: page !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            /* הסתרת הטקסט העדין בהדפסה כך שהעמוד יהיה לבן ונקי לחלוטין */
-            .blank-page::after {
-                content: none !important;
-                display: none !important;
-            }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
         }
     </style>
 </head>
-<body>
+<body class="text-stone-800 antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <nav class="jump-nav" id="jump-nav">
-        <div class="jump-buttons" id="jump-buttons-container"></div>
-    </nav>
+    <!-- סרגל עליון -->
+    <header class="bg-white/95 border-b border-stone-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-rose-900 text-white p-2.5 rounded-xl shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-stone-900">הספרייה הביתית שלי</h1>
+                    <p class="text-xs text-stone-500" id="statsText">טוען נתונים...</p>
+                </div>
+            </div>
 
-    <div id="calendar-container"></div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button onclick="openAddModal()" class="flex-1 sm:flex-none bg-rose-900 hover:bg-rose-950 text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    הוסף ספר
+                </button>
+                <div class="relative" id="pdfDropdownWrapper">
+                    <button onclick="handlePdfButtonClick(event)" title="הורד רשימת ספרים לפי א&#34;ב (PDF)" class="bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 font-medium py-2.5 px-3.5 rounded-xl transition-colors flex items-center justify-center gap-1.5 text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-6 4h4"></path>
+                        </svg>
+                        <span>רשימה</span>
+                    </button>
+                    <div id="pdfMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-stone-200 py-1.5 z-50 text-right">
+                        <button type="button" onclick="exportPDF(true); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-stone-700 hover:bg-rose-50 hover:text-rose-900 flex flex-col gap-0.5">
+                            <span class="font-semibold">הורד לפי הסינון הנוכחי</span>
+                            <span id="pdfFilteredSubtitle" class="text-[11px] text-stone-500 truncate"></span>
+                        </button>
+                        <div class="border-t border-stone-100 my-1"></div>
+                        <button type="button" onclick="exportPDF(false); closePdfMenu();" class="w-full text-right px-4 py-2 text-xs text-stone-700 hover:bg-rose-50 hover:text-rose-900 flex flex-col gap-0.5">
+                            <span class="font-semibold">הורד את כל הספרייה</span>
+                            <span id="pdfAllSubtitle" class="text-[11px] text-stone-500"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- תוכן מרכזי -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full flex-grow">
+        
+        <!-- אזור חיפוש וסינון (נעוץ למעלה) -->
+        <div class="bg-white/95 backdrop-blur-sm p-3 rounded-2xl shadow-sm border border-stone-200 mb-5 sticky top-20 z-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+                <!-- שדה חיפוש חופשי -->
+                <div class="sm:col-span-2 lg:col-span-6 relative">
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-stone-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" oninput="renderLibrary()" placeholder="חפש לפי שם ספר, מחבר, חדר, קיר או מדף..." class="block w-full pr-9 pl-3 py-2 border border-stone-300 rounded-xl leading-5 bg-stone-50 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                </div>
+
+                <!-- סינון לפי חדר -->
+                <div class="lg:col-span-2">
+                    <select id="roomFilter" onchange="onRoomFilterChange()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                        <option value>כל החדרים</option>
+                    </select>
+                </div>
+
+                <!-- סינון לפי קיר (כיוון) -->
+                <div class="lg:col-span-2">
+                    <select id="wallFilter" onchange="onWallFilterChange()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                        <option value>כל הקירות</option>
+                    </select>
+                </div>
+
+                <!-- סינון לפי מדף -->
+                <div class="lg:col-span-2">
+                    <select id="shelfFilter" onchange="renderLibrary()" class="block w-full py-2 px-2.5 border border-stone-300 bg-stone-50 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-800 focus:border-rose-800 text-xs transition-colors">
+                        <option value>כל המדפים</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- אזור תצוגת הספרים (היררכיה: חדר > קיר > מדף > ספר) -->
+        <div id="libraryContainer" class="space-y-6">
+            <!-- התוכן ייווצר דינמית באמצעות JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- חלון קופץ (Modal) להוספה/עריכה של ספר -->
+    <div id="bookModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden transform transition-all">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="text-lg font-bold text-slate-800" id="modalTitle">הוספת ספר חדש</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="bookForm" onsubmit="saveBook(event)" class="p-6 space-y-4">
+                <input type="hidden" id="bookId">
+                
+                <div>
+                    <label for="bookTitle" class="block text-sm font-medium text-stone-700 mb-1">שם הספר *</label>
+                    <input type="text" id="bookTitle" required placeholder="למשל: אורות התשובה" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                </div>
+
+                <div>
+                    <label for="bookAuthor" class="block text-sm font-medium text-stone-700 mb-1">שם המחבר *</label>
+                    <input type="text" id="bookAuthor" required placeholder="למשל: הראי&#34;ה קוק" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="bookRoom" class="block text-sm font-medium text-stone-700 mb-1">חדר *</label>
+                        <input type="text" id="bookRoom" list="roomsList" required placeholder="למשל: אלחנן" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                        <datalist id="roomsList"></datalist>
+                    </div>
+                    <div>
+                        <label for="bookWall" class="block text-sm font-medium text-stone-700 mb-1">קיר (כיוון) *</label>
+                        <input type="text" id="bookWall" list="wallsList" required placeholder="למשל: קיר מערבי" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                        <datalist id="wallsList"></datalist>
+                    </div>
+                    <div>
+                        <label for="bookShelf" class="block text-sm font-medium text-stone-700 mb-1">מדף *</label>
+                        <input type="text" id="bookShelf" list="shelvesList" required placeholder="למשל: מדף 1 (תחתון)" class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-800">
+                        <datalist id="shelvesList"></datalist>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl font-medium transition-colors">
+                        ביטול
+                    </button>
+                    <button type="submit" class="px-5 py-2 text-white bg-rose-900 hover:bg-rose-950 rounded-xl font-medium shadow-sm transition-colors">
+                        שמור ספר
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- חלון אישור מחיקת ספר -->
+    <div id="deleteModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full overflow-hidden transform transition-all">
+            <div class="p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 text-rose-800 mb-4">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-stone-800 mb-2">האם אתה בטוח?</h3>
+                <p class="text-sm text-stone-600 mb-6">
+                    האם למחוק את הספר <span id="deleteBookTitle" class="font-bold text-stone-800"></span> מהספרייה?
+                </p>
+                <div class="flex justify-center gap-3">
+                    <button type="button" onclick="closeDeleteModal()" class="flex-1 px-4 py-2 text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl font-medium transition-colors text-sm">
+                        ביטול
+                    </button>
+                    <button type="button" onclick="confirmDeleteBook()" class="flex-1 px-4 py-2 text-white bg-rose-800 hover:bg-rose-900 rounded-xl font-medium shadow-sm transition-colors text-sm">
+                        כן, מחק
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- הודעת Toast קטנה במקום alert -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-stone-800 text-white px-5 py-2.5 rounded-full shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        פעולה בוצעה בהצלחה
+    </div>
+
+    <!-- כפתור חזרה למעלה (פינה ימנית תחתונה) -->
+    <button id="backToTopBtn" onclick="scrollToTop()" title="חזרה למעלה" class="fixed bottom-5 right-5 bg-rose-900 hover:bg-rose-950 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-40 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
 
     <script>
-        const monthQuotes = {
-          'תשרי': {
-            text: '"התשובה אינה באה לאמלל את האדם, כי אם להעלות אותו... היא המחזירה לו את עצמיותו"',
-            source: '(אורות התשובה)'
-          },
-          'חשוון': {
-            text: '"כשהנשמה מאירה – גם שמים עוטי ערפל מפיקים אור נעים"',
-            source: '(מגד ירחים)'
-          },
-          'כסלו': {
-            text: '"צריך שכל איש ידע ויבין, שתוך תוכו דולק נר, ואין נרו שלו כנר חברו, ואין איש שאין לו נר"',
-            source: '(אורות הקודש)'
-          },
-          'טבת': {
-            text: '"כשם שיש חוקים לטבע החומרי, כך יש חוקים לטבע הרוחני. האור והחושך משמשים בערבוביה כדי להביא לידי בירור זיקוק האמת"',
-            source: '(מאמרי הראיה)'
-          },
-          'שבט': {
-            text: '"אם מאמינים אנחנו שעל ידי קלקול קטן אפשר להרוס, מאמינים אנחנו שעל ידי תיקון קטן אפשר לבנות"',
-            source: '(ליקוטי הראיה)'
-          },
-          'אדר': {
-            text: '"השמחה היא התפשטות הנפש, והעצבות היא כיווצה. הצחוק הקדוש מרחיב את גבולות הרוח"',
-            source: '(אורות הקודש)'
-          },
-          'ניסן': {
-            text: '"חירות אמיתית היא אותה הרוח המרוממת, שהאדם והעם כולו מתרומם על ידה להיות נאמן לעצמיותו הפנימית"',
-            source: '(עולת ראיה)'
-          },
-          'אייר': {
-            text: '"מתוך החשכה הגדולה יבוא האור הגדול. אין גאולה באה בבת אחת, אלא קמעא קמעא"',
-            source: '(אורות)'
-          },
-          'סיוון': {
-            text: '"תורה וחיים אינם שני דברים נפרדים, כי אם דבר אחד: החיים הפנימיים של המציאות בביטוים האלוהי"',
-            source: '(אורות התורה)'
-          },
-          'תמוז': {
-            text: '"האהבה הטהורה שבלב עולה על כל הדעות והסברות"',
-            source: '(מידות הראיה)'
-          },
-          'אב': {
-            text: '"אם נהרסנו ונחרב העולם עמנו על ידי שנאת חינם, שנחזור ונבנה, והעולם עמנו יבנה, על ידי אהבת חינם"',
-            source: '(אורות הקודש)'
-          },
-          'אלול': {
-            text: '"התרעננות הרוח, שאיפת ההתחדשות והשיבה אל המקור - זוהי תמצית קיומנו"',
-            source: '(אורות התשובה)'
-          }
-        };
+        // נתוני הספרים שנסרקו מהתמונות (חדר אלחנן - קיר מערבי)
+        const defaultBooks = [
+            // === אלחנן > קיר מערבי > מדף 1 (תחתון) ===
+            { id: 'el-w-1-01', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'משלי החפץ חיים', author: 'יעקב קאפח' },
+            { id: 'el-w-1-02', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'משלי החפץ חיים השלם', author: 'דוד זריצקי' },
+            { id: 'el-w-1-03', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'פירושי החפץ חיים על סידור התפלה', author: 'החפץ חיים (רבי ישראל מאיר הכהן)' },
+            { id: 'el-w-1-04', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'צדקת הצדיק המלא', author: 'רבי צדוק הכהן מלובלין' },
+            { id: 'el-w-1-05', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'חפץ חיים ושמירת הלשון', author: 'החפץ חיים' },
+            { id: 'el-w-1-06', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספר המצוות הקצר', author: 'החפץ חיים' },
+            { id: 'el-w-1-07', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'החפץ חיים על שבת ומועדים', author: 'החפץ חיים' },
+            { id: 'el-w-1-08', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסכת אבות עם פירושי החפץ חיים', author: 'החפץ חיים' },
+            { id: 'el-w-1-09', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסכת אבות עם פירוש תפארת ציון', author: 'לא צוין' },
+            { id: 'el-w-1-10', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסכת אבות', author: 'פ. קהתי' },
+            { id: 'el-w-1-11', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'לשון של זהירות (מונח מעל)', author: 'לא צוין' },
+            { id: 'el-w-1-12', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'עבודת הקודש / הראי"ה קוק', author: 'הרב אברהם יצחק הכהן קוק' },
+            { id: 'el-w-1-13', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'פירושי רבינו יונה - מסכת אבות', author: 'רבינו יונה גירונדי' },
+            { id: 'el-w-1-14', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספרי מהר"ל - חידושי אגדות ד', author: 'המהר"ל מפראג' },
+            { id: 'el-w-1-15', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספרי מהר"ל - נתיבות עולם א', author: 'המהר"ל מפראג' },
+            { id: 'el-w-1-16', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספר המידות (מונח מעל)', author: 'רבי נחמן מברסלב' },
+            { id: 'el-w-1-17', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'אורות התשובה', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-18', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'כתבי הרב אלקלעי - כרך א', author: 'יצחק רפאל (עורך)' },
+            { id: 'el-w-1-19', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'כתבי הרב אלקלעי - כרך ב', author: 'יצחק רפאל (עורך)' },
+            { id: 'el-w-1-20', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'נוטע - חוברת ט (2009)', author: 'כתב עת' },
+            { id: 'el-w-1-21', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'האיש נגד הזרם', author: 'שמואל אבידור הכהן' },
+            { id: 'el-w-1-22', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מסילת ישרים (קטן)', author: 'הרמח"ל' },
+            { id: 'el-w-1-23', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספר משך חכמה על התורה', author: 'רבי מאיר שמחה הכהן מדווינסק' },
+            { id: 'el-w-1-24', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'ספרי מהר"ל - נתיבות עולם ב', author: 'המהר"ל מפראג' },
+            { id: 'el-w-1-25', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מאמרי הראי"ה', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-26', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מי מרום', author: 'הרב יעקב משה חרל"פ' },
+            { id: 'el-w-1-27', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מוסר אביך', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-28', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'עולת ראי"ה א (כריכה כחולה)', author: 'הראי"ה קוק' },
+            { id: 'el-w-1-29', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'לקראת כלה', author: 'אמונה אלון' },
+            { id: 'el-w-1-30', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'צדיק יסוד עולם', author: 'שמחה רז' },
+            { id: 'el-w-1-31', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'עד מאה ועשרים פלוס (AD 120 Plus)', author: 'לא צוין' },
+            { id: 'el-w-1-32', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'אוצר ראשי תיבות', author: 'לא צוין' },
+            { id: 'el-w-1-33', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מדריך המיקוד מהדורה 11 תש"ע', author: 'דואר ישראל' },
+            { id: 'el-w-1-34', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'השטרות והמטבעות של ישראל', author: 'בנק ישראל' },
+            { id: 'el-w-1-35', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'The Spice of Torah - Gematria', author: 'G. Locks' },
+            { id: 'el-w-1-36', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'תורה נביאים כתובים (The Jerusalem Bible)', author: 'הוצאת קורן' },
+            { id: 'el-w-1-37', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'קונקורדנציה חדשה לתורה נביאים וכתובים א-ב', author: 'אברהם אבן-שושן' },
+            { id: 'el-w-1-38', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 1 (תחתון)', title: 'מקרא וארכיאולוגיה', author: 'לא צוין' },
 
-        const monthSymbols = {
-          'תשרי': {
-            label: 'תפוח בדבש',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M38 34 C38 28, 56 28, 56 34 L54 54 C54 58, 40 58, 40 54 Z" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
-              <ellipse cx="47" cy="34" rx="9" ry="3" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
-              <path d="M41 40 Q47 44 53 40" stroke="#b45309" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M52 22 L45 35" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="53" cy="21" r="3" fill="#d97706"/>
-              <path d="M22 24 C12 24 8 36 12 48 C15 57 26 58 26 51 C26 58 37 57 40 48 C44 36 40 24 30 24 C26 24 26 27 26 27 C26 27 26 24 22 24 Z" fill="#dc2626"/>
-              <path d="M26 25 Q27 17 29 14" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <path d="M28 18 Q36 14 35 22 Q28 22 28 18 Z" fill="#16a34a"/>
-              <ellipse cx="20" cy="32" rx="3" ry="7" fill="#ef4444" opacity="0.6" transform="rotate(-20 20 32)"/>
-            </svg>`
-          },
-          'חשוון': {
-            label: 'עננים ראשונים',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M20 44 L18 52" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 3"/>
-              <path d="M32 46 L30 56" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 3"/>
-              <path d="M44 44 L42 52" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 3"/>
-              <path d="M36 22 C36 17 42 14 47 17 C51 14 57 18 57 23 C60 24 61 29 58 32 C61 36 57 41 52 41 L36 41 Z" fill="#94a3b8"/>
-              <path d="M16 38 C10 38 7 32 11 27 C8 21 15 16 21 19 C25 14 34 14 37 20 C42 19 47 23 45 28 C49 31 47 38 41 38 Z" fill="#38bdf8"/>
-              <path d="M18 36 C13 36 10 31 13 27 C11 22 17 18 22 20 C25 16 33 16 36 21 C40 20 44 24 43 28 C46 31 44 36 39 36 Z" fill="#e0f2fe"/>
-            </svg>`
-          },
-          'כסלו': {
-            label: 'חנוכייה',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M24 56 L40 56 L35 50 L29 50 Z" fill="#d97706"/>
-              <rect x="30" y="24" width="4" height="27" fill="#f59e0b" rx="1"/>
-              <path d="M10 26 C10 42 30 42 30 42" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M16 26 C16 37 30 37 30 37" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M22 26 C22 32 30 32 30 32" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M54 26 C54 42 34 42 34 42" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M48 26 C48 37 34 37 34 37" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M42 26 C42 32 34 32 34 32" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-              <rect x="30" y="18" width="4" height="7" fill="#d97706"/>
-              <line x1="10" y1="26" x2="10" y2="21" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="16" y1="26" x2="16" y2="21" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="22" y1="26" x2="22" y2="21" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="32" y1="18" x2="32" y2="13" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="42" y1="26" x2="42" y2="21" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="48" y1="26" x2="48" y2="21" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="54" y1="26" x2="54" y2="21" stroke="#38bdf8" stroke-width="2.5"/>
-              <circle cx="10" cy="18" r="2.5" fill="#ef4444"/>
-              <circle cx="10" cy="18" r="1.5" fill="#fbbf24"/>
-              <circle cx="16" cy="18" r="2.5" fill="#ef4444"/>
-              <circle cx="16" cy="18" r="1.5" fill="#fbbf24"/>
-              <circle cx="22" cy="18" r="2.5" fill="#ef4444"/>
-              <circle cx="22" cy="18" r="1.5" fill="#fbbf24"/>
-              <circle cx="32" cy="10" r="3" fill="#ef4444"/>
-              <circle cx="32" cy="10" r="1.8" fill="#fbbf24"/>
-              <circle cx="42" cy="18" r="2.5" fill="#ef4444"/>
-              <circle cx="42" cy="18" r="1.5" fill="#fbbf24"/>
-              <circle cx="48" cy="18" r="2.5" fill="#ef4444"/>
-              <circle cx="48" cy="18" r="1.5" fill="#fbbf24"/>
-              <circle cx="54" cy="18" r="2.5" fill="#ef4444"/>
-              <circle cx="54" cy="18" r="1.5" fill="#fbbf24"/>
-            </svg>`
-          },
-          'טבת': {
-            label: 'מטרייה',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M31 31 V50 C31 56 39 56 39 50 C39 48.5 38 48 37 48" stroke="#f1be6d" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <path d="M8 35 C8 16 56 16 56 35 C50 32 44 32 38 35 C32 32 26 32 20 35 C14 32 11 32 8 35 Z" fill="#7ee0eb"/>
-              <path d="M8 35 Q14 31 20 35 Q26 31 32 35 Q38 31 44 35 Q50 31 56 35 C56 16 8 16 8 35 Z" fill="#8ce2ec" opacity="0.6"/>
-              <path d="M34 16 C34 13 36.5 10 36.5 10 C36.5 10 39 13 39 16 C39 17.5 37.8 18.5 36.5 18.5 C35.2 18.5 34 17.5 34 16 Z" fill="#38bdf8"/>
-              <path d="M45 18 C45 15 47.5 12 47.5 12 C47.5 12 50 15 50 18 C50 19.5 48.8 20.5 47.5 20.5 C46.2 20.5 45 19.5 45 18 Z" fill="#38bdf8"/>
-              <path d="M39 23 C39 20 41.5 17 41.5 17 C41.5 17 44 20 44 23 C44 24.5 42.8 25.5 41.5 25.5 C40.2 25.5 39 24.5 39 23 Z" fill="#2563eb"/>
-            </svg>`
-          },
-          'שבט': {
-            label: 'עץ פורח',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M28 56 L29 38 C29 35 25 30 22 28 C26 29 30 33 32 35 C34 32 38 28 42 27 C39 29 35 34 35 38 L36 56 Z" fill="#78350f"/>
-              <circle cx="32" cy="24" r="16" fill="#86efac"/>
-              <circle cx="22" cy="26" r="11" fill="#4ade80"/>
-              <circle cx="42" cy="26" r="11" fill="#4ade80"/>
-              <circle cx="32" cy="16" r="12" fill="#bbf7d0"/>
-              <circle cx="22" cy="20" r="3" fill="#f472b6"/>
-              <circle cx="32" cy="14" r="3.5" fill="#f472b6"/>
-              <circle cx="40" cy="22" r="3" fill="#f472b6"/>
-              <circle cx="28" cy="28" r="2.5" fill="#fb7185"/>
-              <circle cx="36" cy="26" r="3" fill="#fb7185"/>
-              <circle cx="22" cy="20" r="1" fill="#fff"/>
-              <circle cx="32" cy="14" r="1" fill="#fff"/>
-              <circle cx="40" cy="22" r="1" fill="#fff"/>
-            </svg>`
-          },
-          'אדר': {
-            label: 'מסכות',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <g transform="rotate(-12 28 32)">
-                <path d="M10 26 C16 22 34 22 40 26 C44 34 38 44 25 44 C12 44 6 34 10 26 Z" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
-                <ellipse cx="18" cy="31" rx="5" ry="3" fill="#1e293b"/>
-                <ellipse cx="32" cy="31" rx="5" ry="3" fill="#1e293b"/>
-              </g>
-              <g transform="rotate(12 36 34)">
-                <path d="M20 26 C26 22 44 22 50 26 C54 34 48 44 35 44 C22 44 16 34 20 26 Z" fill="#a855f7" stroke="#7e22ce" stroke-width="1.5"/>
-                <ellipse cx="28" cy="31" rx="5" ry="3" fill="#1e293b"/>
-                <ellipse cx="42" cy="31" rx="5" ry="3" fill="#1e293b"/>
-              </g>
-              <path d="M8 28 Q4 38 10 48" stroke="#ec4899" stroke-width="2" fill="none"/>
-              <path d="M54 30 Q60 40 54 50" stroke="#06b6d4" stroke-width="2" fill="none"/>
-            </svg>`
-          },
-          'ניסן': {
-            label: 'מצה',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <rect x="20" y="10" width="34" height="34" rx="2" fill="#fef08a" stroke="#f59e0b" stroke-width="2.5"/>
-              <line x1="24" y1="16" x2="50" y2="16" stroke="#92400e" stroke-width="2" stroke-dasharray="2 3"/>
-              <line x1="24" y1="22" x2="50" y2="22" stroke="#92400e" stroke-width="2" stroke-dasharray="2 3"/>
-              <line x1="24" y1="28" x2="50" y2="28" stroke="#92400e" stroke-width="2" stroke-dasharray="2 3"/>
-              <line x1="24" y1="34" x2="50" y2="34" stroke="#92400e" stroke-width="2" stroke-dasharray="2 3"/>
-              <line x1="24" y1="40" x2="50" y2="40" stroke="#92400e" stroke-width="2" stroke-dasharray="2 3"/>
-              <rect x="10" y="20" width="35" height="35" rx="2" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
-              <line x1="14" y1="26" x2="41" y2="26" stroke="#78350f" stroke-width="2.2" stroke-dasharray="2.5 3"/>
-              <line x1="14" y1="31" x2="41" y2="31" stroke="#78350f" stroke-width="2.2" stroke-dasharray="2.5 3"/>
-              <line x1="14" y1="36" x2="41" y2="36" stroke="#78350f" stroke-width="2.2" stroke-dasharray="2.5 3"/>
-              <line x1="14" y1="41" x2="41" y2="41" stroke="#78350f" stroke-width="2.2" stroke-dasharray="2.5 3"/>
-              <line x1="14" y1="46" x2="41" y2="46" stroke="#78350f" stroke-width="2.2" stroke-dasharray="2.5 3"/>
-              <line x1="14" y1="51" x2="41" y2="51" stroke="#78350f" stroke-width="2.2" stroke-dasharray="2.5 3"/>
-            </svg>`
-          },
-          'אייר': {
-            label: 'דגל ישראל',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <line x1="12" y1="8" x2="12" y2="58" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="12" cy="8" r="3" fill="#cbd5e1"/>
-              <rect x="13" y="12" width="44" height="30" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="1"/>
-              <rect x="13" y="16" width="44" height="5" fill="#0038b8"/>
-              <rect x="13" y="33" width="44" height="5" fill="#0038b8"/>
-              <polygon points="35,22 39,30 31,30" fill="none" stroke="#0038b8" stroke-width="1.8"/>
-              <polygon points="35,32 39,24 31,24" fill="none" stroke="#0038b8" stroke-width="1.8"/>
-            </svg>`
-          },
-          'סיוון': {
-            label: 'לוחות הברית',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M12 22 C12 14 22 14 22 22 L22 52 L12 52 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
-              <path d="M22 22 C22 14 32 14 32 22 L32 52 L22 52 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-              <path d="M32 22 C32 14 42 14 42 22 L42 52 L32 52 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
-              <path d="M42 22 C42 14 52 14 52 22 L52 52 L42 52 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-              <path d="M16 26 L28 26 M16 32 L28 32 M16 38 L28 38 M16 44 L28 44" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
-              <path d="M36 26 L48 26 M36 32 L48 32 M36 44 L48 44" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
-              <path d="M22 10 L20 6 M32 8 L32 4 M42 10 L44 6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
-            </svg>`
-          },
-          'תמוז': {
-            label: 'שמש חזקה',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <circle cx="32" cy="32" r="14" fill="#f59e0b"/>
-              <circle cx="32" cy="32" r="11" fill="#fbbf24"/>
-              <path d="M32 6 L32 12 M32 52 L32 58 M6 32 L12 32 M52 32 L58 32 M14 14 L18 18 M46 46 L50 50 M14 50 L18 46 M46 18 L50 14" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M24 30 L32 30 M32 30 L40 30" stroke="#1e293b" stroke-width="2"/>
-              <path d="M23 28 H30 V33 C30 35 28 36 26 36 H25 C23 36 23 34 23 32 Z" fill="#0f172a"/>
-              <path d="M34 28 H41 V32 C41 34 41 36 39 36 H38 C36 36 34 35 34 33 Z" fill="#0f172a"/>
-            </svg>`
-          },
-          'אב': {
-            label: 'בית המקדש',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <rect x="8" y="52" width="48" height="4" fill="#cbd5e1"/>
-              <rect x="12" y="48" width="40" height="4" fill="#e2e8f0"/>
-              <rect x="16" y="44" width="32" height="4" fill="#f1f5f9"/>
-              <rect x="18" y="18" width="28" height="26" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
-              <rect x="14" y="14" width="36" height="5" fill="#f59e0b" rx="1"/>
-              <path d="M14 14 L12 8 L52 8 L50 14 Z" fill="#fbbf24"/>
-              <polygon points="12,8 16,3 20,8 24,3 28,8 32,3 36,8 40,3 44,8 48,3 52,8" fill="#d97706"/>
-              <rect x="21" y="22" width="4" height="22" fill="#fbbf24"/>
-              <rect x="28" y="22" width="3" height="22" fill="#f59e0b"/>
-              <rect x="33" y="22" width="3" height="22" fill="#f59e0b"/>
-              <rect x="39" y="22" width="4" height="22" fill="#fbbf24"/>
-              <path d="M27 44 L27 28 C27 25 37 25 37 28 L37 44 Z" fill="#1e1b4b"/>
-              <path d="M28 44 L28 29 C28 27 36 27 36 29 L36 44 Z" fill="#b91c1c"/>
-              <circle cx="32" cy="20" r="2" fill="#f59e0b"/>
-            </svg>`
-          },
-          'אלול': {
-            label: 'שופר',
-            svg: `<svg viewBox="0 0 64 64" class="month-symbol-svg">
-              <path d="M16 23 C12 24 11 29 11 31 C12 43 20 51 31 51 C42 51 49 42 50 24 C50 19 47 19 46 22 C43 32 38 39 31 39 C24 39 21 32 21 23 C19 21 17 21 16 23 Z" fill="#e2c193" stroke="#3a2211" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-              <path d="M25 43 C29 49 37 49 41 42 L38 36 C33 38 28 38 26 35 Z" fill="#8d5f38" stroke="#3a2211" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M30 44 C33 49 38 48 41 42 L38 36 C35 38 32 38 30 36 Z" fill="#6a4220" stroke="#3a2211" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M41 42 C46 38 49 31 50 24 C50 19 47 19 46 22 C43 32 39 37 38 36 Z" fill="#dfad60" stroke="#3a2211" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M12 34 C16 33 19 28 20 25" stroke="#3a2211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M14 39 C18 38 21 33 22 29" stroke="#3a2211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M17 44 C21 43 24 38 25 33" stroke="#3a2211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M21 48 C25 46 28 40 28 36" stroke="#3a2211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M38 38 C42 34 46 28 47 23" stroke="#3a2211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-            </svg>`
-          }
-        };
+            // === אלחנן > קיר מערבי > מדף 2 (אמצעי) ===
+            { id: 'el-w-2-01', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'People and Places on Banknotes of Israel', author: 'Yigal Arkin' },
+            { id: 'el-w-2-02', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מסילת ישרים', author: 'הרמח"ל' },
+            { id: 'el-w-2-03', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מחצית הדורות', author: 'יהושע כנפי' },
+            { id: 'el-w-2-04', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'יפיית מלכות וזמירות', author: 'יהושע בכרך' },
+            { id: 'el-w-2-05', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אמה של מלכות', author: 'יהושע בכרך' },
+            { id: 'el-w-2-06', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'יונה בן-אמתי ואליהו', author: 'יהושע בכרך' },
+            { id: 'el-w-2-07', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'יונה, ישראל ואומות העולם', author: 'בן-ציון קריגר' },
+            { id: 'el-w-2-08', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיחות לראש השנה', author: 'לא צוין' },
+            { id: 'el-w-2-09', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיח נחמן', author: 'לא צוין' },
+            { id: 'el-w-2-10', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'איכות הסביבה', author: 'פרופ\' נחום רקובר' },
+            { id: 'el-w-2-11', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'כתרים חמישה', author: 'דן בארי' },
+            { id: 'el-w-2-12', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מרגליות הים - סנהדרין', author: 'הרב ראובן מרגליות' },
+            { id: 'el-w-2-13', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'חזון ישראל', author: 'לא צוין' },
+            { id: 'el-w-2-14', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'המדינה היהודית', author: 'האם מדינת ישראל...' },
+            { id: 'el-w-2-15', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'להלכות צבור', author: 'לא צוין' },
+            { id: 'el-w-2-16', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ספר פרי צדיק - כרך ב', author: 'רבי צדוק הכהן מלובלין' },
+            { id: 'el-w-2-17', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אנציקלופדיה הלכתית רפואית (כרך לדוגמה)', author: 'פרופ\' אברהם שטינברג' },
+            { id: 'el-w-2-18', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מצוה ולב', author: 'הרב א. בר-שאול' },
+            { id: 'el-w-2-19', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיעורים ודפים', author: 'לא צוין' },
+            { id: 'el-w-2-20', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שלום לציון', author: 'רבי יצחק יוסף / לא צוין' },
+            { id: 'el-w-2-21', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'רבי יהודה הלוי - ספר הכוזרי', author: 'רבי יהודה הלוי' },
+            { id: 'el-w-2-22', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ילקוט לקח טוב', author: 'לא צוין' },
+            { id: 'el-w-2-23', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'בת עין', author: 'רבי אברהם דב מאבריטש' },
+            { id: 'el-w-2-24', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ש. הכהן אבידור / האיש נגד הזרם', author: 'שמואל אבידור הכהן' },
+            { id: 'el-w-2-25', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שיחות הראי"ה', author: 'הרב משה צבי נריה' },
+            { id: 'el-w-2-26', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מועדי הראי"ה', author: 'הרב משה צבי נריה' },
+            { id: 'el-w-2-27', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'עולת ראיה - כרך ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-28', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'עולת ראיה - כרך א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-29', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מוסר אביך', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-30', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'ראש מילין', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-31', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אורות התשובה (ירוק)', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-32', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'מאמרי הראי"ה ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-33', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אגרות הראי"ה - כרך ג', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-34', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אגרות הראי"ה - כרך ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-35', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אגרות הראי"ה - כרך א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-36', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אורות הקודש - כרך א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-37', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שלמה אבינר - על דגלו', author: 'הרב שלמה אבינר' },
+            { id: 'el-w-2-38', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'רפול סיפור של חייל', author: 'רפאל איתן' },
+            { id: 'el-w-2-39', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'החינוך הטבעי', author: 'הרב שלמה אבינר' },
+            { id: 'el-w-2-40', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אוצרות החסידות והקבלה', author: 'לא צוין' },
+            { id: 'el-w-2-41', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'עולת ראיה - כרך ב (כחול)', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-42', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'טוב ראי - ברכות', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-43', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אורות האמונה', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-44', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שבת הארץ עם תוספת שבת - ב', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-45', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שבת הארץ עם תוספת שבת - א', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-46', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'שמונה קבצים (א-ח)', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-47', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'משפט כהן', author: 'הראי"ה קוק' },
+            { id: 'el-w-2-48', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'אור נתיבתי', author: 'הרב צבי יהודה הכהן קוק' },
+            { id: 'el-w-2-49', room: 'אלחנן', wall: 'קיר מערבי', shelf: 'מדף 2 (אמצעי)', title: 'כסף מספר - אישים ואתרים בשטרות ישראל (מונח מעל)', author: 'יגאל ארקין' }
+        ];
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const monthsData = [
-              {
-                id: 'tshri', name: 'תשרי', year: 'תשפ"ז', gregorian: 'ספטמבר - אוקטובר 2026', startDay: 6, days: 30,
-                gregStart: new Date(2026, 8, 12),
-                holidays: { 1: 'ראש השנה', 2: 'ראש השנה', 3: 'צום גדליה', 10: 'יום כיפור', 15: 'סוכות', 16: 'חול המועד', 17: 'חול המועד', 18: 'חול המועד', 19: 'חול המועד', 20: 'חול המועד', 21: 'הושענא רבה', 22: 'שמחת תורה' },
-                parashot: { 8: "האזינו", 29: "בראשית" },
-                memorials: {
-                  1: [{name: 'יפה בת חיה עטל בן ישר', years: 9}],
-                  9: [{name: 'פאני-פייגע ציפורה בת לאה (ממי פני ריגל)', years: 32}],
-                  26: [{name: 'פיאר-נסים בן סוזאן ריקה דניאל', years: 12}],
-                  29: [{name: 'רבי ומורי יצחק חי-נסים בן מסעודה זרביב', years: 32}]
-                },
-                anniversaries: {
-                  4: [{name: 'טליה פיקאר'}],
-                  25: [{name: 'רחל ונדב דניאלי', years: 7}]
-                },
-                birthdays: {
-                  6: [{name: 'אלישיב-יוסף טמיר', years: 30}],
-                  11: [{name: 'רחל דניאלי', years: 34}, {name: 'איתן-חן אתאלי', years: 26}],
-                  12: [{name: 'יוחאי בן הרוש', years: 28}],
-                  17: [{name: 'אליעזר-חנניה אתאלי', years: 30}],
-                  18: [{name: 'נדב-אלימלך דניאלי', years: 35}],
-                  21: [{name: 'בארי-הדר אתאלי', years: 13}],
-                  22: [{name: 'ראשית-אהבה בלוך', years: 0}],
-                  24: [{name: 'אלישבע אתאלי', years: 44}],
-                  29: [{name: 'סבתא לאה', years: 87}]
-                }
-              },
-              {
-                id: 'cheshvan', name: 'חשוון', year: 'תשפ"ז', gregorian: 'אוקטובר - נובמבר 2026', startDay: 1, days: 30,
-                gregStart: new Date(2026, 9, 12),
-                holidays: { 24: 'נס אל עלמיין (84 שנים)', 29: 'חג הסיגד' },
-                parashot: { 6: "נח", 13: "לך לך", 20: "וירא", 27: "חיי שרה" },
-                memorials: {
-                  17: [{name: 'קלייר אלוש', years: 12}],
-                  18: [{name: 'מאיר-נחמיה בן יצחק-שמעון-רפאל בן ישר', years: 5}]
-                },
-                anniversaries: {
-                  6: [{name: 'טל ואורי כהן', years: 4}]
-                },
-                birthdays: {
-                  2: [{name: 'Stef'}],
-                  4: [{name: 'ד"ר אמיר אקדם', years: 45}],
-                  7: [{name: 'טל-אברהם פרץ', years: 12}],
-                  11: [{name: 'נהוראי-חי פרץ', years: 42}],
-                  13: [{name: 'יאיר-אברהם מרזל', years: 36}, {name: 'אליה גורי', years: 12}],
-                  14: [{name: 'מאור מרזל', years: 5}],
-                  18: [{name: 'הדר פרץ (טמיר)', years: 24}],
-                  19: [{name: 'דרור מרזל', years: 3}],
-                  20: [{name: 'עמנואל היזמי הלוי', years: 3}],
-                  21: [{name: 'שירה פרץ', years: 16}],
-                  22: [{name: 'רני-שרה טמיר', years: 9}, {name: 'איילת-השחר בלוך', years: 4}],
-                  26: [{name: 'צופיה ויסברג', years: 39}],
-                  28: [{name: '🎂 איילת-חן פרץ', years: 8}],
-                  30: [{name: 'נצ"מ דורון-יוסף ריגל', years: 53}]
-                }
-              },
-              {
-                id: 'kislev', name: 'כסלו', year: 'תשפ"ז', gregorian: 'נובמבר - דצמבר 2026', startDay: 3, days: 30,
-                gregStart: new Date(2026, 10, 11),
-                holidays: { 
-                  25: 'חנוכה (א\') <span style="font-size:0.75rem; vertical-align:middle;" title="נר אחד">🕯️</span>', 
-                  26: 'חנוכה (ב\') <span style="font-size:0.75rem; vertical-align:middle;" title="שני נרות">🕯️🕯️</span>', 
-                  27: 'חנוכה (ג\') <span style="font-size:0.75rem; vertical-align:middle;" title="שלושה נרות">🕯️🕯️🕯️</span>', 
-                  28: 'חנוכה (ד\') <span style="font-size:0.75rem; vertical-align:middle;" title="ארבעה נרות">🕯️🕯️🕯️🕯️</span>', 
-                  29: 'חנוכה (ה\') <span style="font-size:0.75rem; vertical-align:middle;" title="חמישה נרות">🕯️🕯️🕯️🕯️🕯️</span>', 
-                  30: 'חנוכה (ו\') <span style="font-size:0.75rem; vertical-align:middle;" title="שישה נרות">🕯️🕯️🕯️🕯️🕯️🕯️</span>' 
-                },
-                parashot: { 4: "תולדות", 11: "ויצא", 18: "וישלח", 25: "וישב" },
-                memorials: {
-                  3: [{name: 'יצחק בן רחמים ורוזט קלבו'}],
-                  6: [{name: 'סבא יוסף בן אברהם עתאלי', years: 104}],
-                  10: [{name: 'מנחם-מנדל בן יצחק-דוד (MARCEL) גולדברג', years: 8}],
-                  14: [{name: 'אברהם-ארמנד (ARMAND) גריגיאק', years: 8}],
-                  17: [{name: 'שלוה בת סימה הי"ד אוזנה', years: 33}, {name: 'משה גדג׳', years: 10}, {name: 'יצחק לב', years: 18}]
-                },
-                anniversaries: {
-                  13: [{name: 'נעה ודוד היזמי', years: 6}]
-                },
-                birthdays: {
-                  1: [{name: 'שרה אתאלי', years: 63}, {name: 'הדר פרץ', years: 7}],
-                  4: [{name: 'איתן-אביחי ויסברג הלוי', years: 12}],
-                  5: [{name: 'נריה טמיר', years: 4}],
-                  12: [{name: 'ישראל-בלוך הלוי', years: 25}],
-                  14: [{name: 'מעיין-דוד אתאלי', years: 3}],
-                  20: [{name: 'יהונתן אקדם', years: 11}],
-                  21: [{name: 'מרדכי-שילה פרץ', years: 25}, {name: 'רני בת-ציון בלוך', years: 2}],
-                  24: [{name: 'רס"ן דוד רובכה', years: 44}],
-                  25: [{name: 'יהודה הר זהב', years: 21}],
-                  28: [{name: 'ינון רובכה', years: 3}, {name: 'אליה רובכה', years: 3}, {name: 'אורה שריר', years: 29}]
-                }
-              },
-              {
-                id: 'tevet', name: 'טבת', year: 'תשפ"ז', gregorian: 'דצמבר 2026 - ינואר 2027', startDay: 5, days: 29,
-                gregStart: new Date(2026, 11, 11),
-                holidays: { 
-                  1: 'חנוכה (ז\') <span style="font-size:0.75rem; vertical-align:middle;" title="שבעה נרות">🕯️🕯️🕯️🕯️🕯️🕯️🕯️</span>', 
-                  2: 'זאת חנוכה (ח\') <span style="font-size:0.75rem; vertical-align:middle;" title="שמונה נרות">🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️</span>', 
-                  10: 'צום עשרה בטבת' 
-                },
-                parashot: { 2: "מקץ", 9: "ויגש", 16: "ויחי", 23: "שמות" },
-                memorials: {
-                  7: [{name: 'ג׳רר-אברהם בן לאה-מגלי אתאלי', years: 65}],
-                  10: [{name: 'יום הקדיש הכללי'}],
-                  28: [{name: 'בנימין בן חנה כהן', years: 17}]
-                },
-                anniversaries: {
-                  1: [{name: 'שירה ויאיר אברהמי', years: 26}],
-                  2: [{name: 'מוריה ודוד הר זהב', years: 30}]
-                },
-                birthdays: {
-                  1: [{name: 'נדב בוצחק', years: 11}],
-                  3: [{name: 'יוסף רובכה', years: 14}],
-                  11: [{name: 'נֹעַם טמיר', years: 31}],
-                  13: [{name: 'נטע אתאלי', years: 27}],
-                  25: [{name: 'חנן כהן', years: 41}],
-                  27: [{name: 'רס"ן משה טמיר', years: 29}, {name: 'ליבי פרץ', years: 4}],
-                  29: [{name: 'עדן-יוסף בן הרוש', years: 3}]
-                }
-              },
-              {
-                id: 'shvat', name: 'שבט', year: 'תשפ"ז', gregorian: 'ינואר - פברואר 2027', startDay: 6, days: 30,
-                gregStart: new Date(2027, 0, 9),
-                holidays: { 15: 'ט"ו בשבט' },
-                parashot: { 1: "וארא", 8: "בא", 15: "בשלח", 22: "יתרו", 29: "משפטים" },
-                memorials: {
-                  1: [{name: 'באיה ביאטריס בת רוזלה הלימי', years: 29}],
-                  3: [{name: 'אליהו בן באיה הלימי (JEANNOT)', years: 2}],
-                  5: [{name: 'אימי מורתי עליזה בת אסתר אתאלי', years: 61}, {name: 'לואיזה בת בלרה-כלפלה LOUISE כליפא'}],
-                  7: [{name: 'יהודית־אודט מועטי', years: 4}],
-                  8: [{name: 'אליאן בת לאה גדג׳', years: 10}],
-                  23: [{name: 'כלפלה בן אסתר אלוש (ROLAND)', years: 27}],
-                  29: [{name: 'אבי מורי אליעזר בן רוזלה (פפה בוב)', years: 36}],
-                  30: [{name: 'רות לב', years: 12}]
-                },
-                anniversaries: {
-                  3: [{name: 'הדס ונהוראי פרץ', years: 18}],
-                  15: [{name: 'דפנה ויאיר מרזל', years: 12}],
-                  20: [{name: 'בתאל ואחיה טמיר', years: 15}],
-                  25: [{name: 'נחמה וישראל בלוך', years: 5}]
-                },
-                birthdays: {
-                  24: [{name: 'נהוראי-יוסף טמיר', years: 11}],
-                  25: [{name: 'מיטל רובכה', years: 41}],
-                  27: [{name: 'דוד משה ריגל', years: 85}, {name: 'יעלה־ציפורה אברהמי'}],
-                  28: [{name: 'ישי הר זהב', years: 14}],
-                  30: [{name: 'תהילה טמיר', years: 20}]
-                }
-              },
-              {
-                id: 'adar1', name: 'אדר א׳', year: 'תשפ"ז', gregorian: 'פברואר - מרץ 2027', startDay: 1, days: 30,
-                gregStart: new Date(2027, 1, 8),
-                holidays: { 14: 'פורים קטן' },
-                parashot: { 6: "תרומה", 13: "תצוה", 20: "כי תשא", 27: "ויקהל" },
-                memorials: {
-                  19: [{name: 'דיין POPAUL מאיר-חי בן דיאמנטה', years: 27}]
-                },
-                anniversaries: {
-                  26: [{name: 'אפרת ואדיר בוצחק', years: 16}, {name: 'הודיה ואמיר אקדם', years: 18}]
-                },
-                birthdays: {
-                  1: [{name: 'בצלאל פרידמן', years: 9}],
-                  2: [{name: 'גפן פרידמן', years: 7}],
-                  7: [{name: 'שהם מרזל', years: 11}],
-                  12: [{name: 'אסתר גורי', years: 37}],
-                  16: [{name: 'יחיאל-חנן בלוך הלוי', years: 30}],
-                  27: [{name: 'דודה מריאן', years: 84}]
-                }
-              },
-              {
-                id: 'adar2', name: 'אדר ב׳', year: 'תשפ"ז', gregorian: 'מרץ - אפריל 2027', startDay: 3, days: 29,
-                gregStart: new Date(2027, 2, 10),
-                holidays: { 13: 'תענית אסתר', 14: 'פורים', 15: 'שושן פורים' },
-                parashot: { 4: "פקודי", 11: "ויקרא", 18: "צו", 25: "שמיני" },
-                memorials: {
-                  8: [{name: 'דיאן-מלחה בת לידי אביבה (DIANE) אתאלי', years: 16}],
-                  14: [{name: 'בננו אלחנן-אהרן בן לאה הי"ד', years: 36}],
-                  21: [{name: 'דודתנו מרים בת אסתר אתאלי', years: 23}, {name: 'סימון (שמעון) הלימי הי"ד', years: 21}],
-                  29: [{name: 'מאשה בת יוסף (סטנסקי ביניאק)', years: 24}, {name: 'דודנו אבנר בן רוזלה ויוסף אתאלי', years: 17}]
-                },
-                anniversaries: {
-                  8: [{name: 'נֹעַם ואלישיב טמיר', years: 3}],
-                  25: [{name: 'רעיה ושלמצבי פרידמן', years: 12}]
-                },
-                birthdays: {
-                  3: [{name: 'תמר הר זהב', years: 27}, {name: 'חננאל הר זהב', years: 27}],
-                  20: [{name: 'יואל-חי ויסברג הלוי', years: 9}]
-                }
-              },
-              {
-                id: 'nisan', name: 'ניסן', year: 'תשפ"ז', gregorian: 'אפריל - מאי 2027', startDay: 4, days: 30,
-                gregStart: new Date(2027, 3, 8),
-                holidays: { 
-                  15: 'פסח', 
-                  16: 'חול המועד', 
-                  17: 'חול המועד', 
-                  18: 'חול המועד', 
-                  19: 'חול המועד', 
-                  20: 'חול המועד', 
-                  21: 'שביעי של פסח', 
-                  27: '<svg width="12" height="15" viewBox="0 0 24 32" style="vertical-align: -2px; display: inline-block; margin-left: 3px;"><path d="M12 2 C12 2 15 7 15 11 C15 13.5 13.5 15.5 12 17 C10.5 15.5 9 13.5 9 11 C9 7 12 2 12 2 Z" fill="#f59e0b"/><path d="M12 1 C12 1 18 8 18 13 C18 16.5 15.3 19 12 19 C8.7 19 6 16.5 6 13 C6 8 12 1 12 1 Z" fill="#fbbf24" opacity="0.6"/><rect x="10.5" y="19" width="3" height="9" fill="#94a3b8"/><rect x="7" y="28" width="10" height="2" rx="1" fill="#64748b"/></svg>יום הזיכרון לשואה ולגבורה' 
-                },
-                parashot: { 3: "תזריע", 10: "מצורע", 24: "אחרי מות" },
-                memorials: {
-                  2: [{name: 'אימנו חיה-עטל בת מרדכי-אשר הכהן גולדברג', years: 43}],
-                  8: [{name: 'אלין-עניה בנאי בת ישראל הכהן ומאשה', years: 11}],
-                  27: [{name: 'רבנו שלמה בן נחמה בן נעים', years: 20}],
-                  30: [{name: 'אפרים מול', years: 4}]
-                },
-                anniversaries: {
-                  6: [{name: 'אלישבע ועמיחי אתאלי', years: 15}]
-                },
-                birthdays: {
-                  3: [{name: 'נהורא רובכה', years: 10}, {name: 'בניה כהן', years: 2}],
-                  4: [{name: 'אוֹרִי כהן', years: 30}],
-                  7: [{name: 'טל תחיה כהן', years: 27}, {name: 'אוֹרִי כהן', years: 3}],
-                  9: [{name: 'אלישבע טמיר', years: 58}],
-                  12: [{name: 'הרב ערן טמיר', years: 59}],
-                  13: [{name: 'מאיר שריר הלוי', years: 31}],
-                  16: [{name: 'עטרה בוצחק', years: 15}, {name: 'רואה-טוביה פרידמן', years: 1}],
-                  20: [{name: 'הדס פרץ', years: 40}],
-                  21: [{name: 'שרה שיבי Sara Shibi', years: 39}],
-                  22: [{name: 'טל-שרה אקדם', years: 14}],
-                  27: [{name: 'עמוס גורי', years: 6}],
-                  28: [{name: 'שחר-דוד ויסברג הלוי', years: 4}]
-                }
-              },
-              {
-                id: 'iyar', name: 'אייר', year: 'תשפ"ז', gregorian: 'מאי - יוני 2027', startDay: 6, days: 29,
-                gregStart: new Date(2027, 4, 8),
-                holidays: { 
-                  4: '🕯️ יום הזיכרון', 
-                  5: '<svg width="15" height="11" viewBox="0 0 30 22" style="vertical-align: -1px; display: inline-block; margin-left: 2px;"><rect width="30" height="22" fill="#fff" stroke="#94a3b8" stroke-width="1" rx="1"/><rect y="3" width="30" height="3.5" fill="#0038b8"/><rect y="15.5" width="30" height="3.5" fill="#0038b8"/><polygon points="15,7 18.5,13.5 11.5,13.5" fill="none" stroke="#0038b8" stroke-width="1.2"/><polygon points="15,15 18.5,8.5 11.5,8.5" fill="none" stroke="#0038b8" stroke-width="1.2"/></svg>יום העצמאות<div style="font-size: 0.63rem; font-weight: 600; color: #1e40af; margin-top: 1px;">79 שנה להקמת המדינה</div>', 
-                  18: 'ל"ג בעומר', 
-                  28: '<svg width="15" height="11" viewBox="0 0 30 22" style="vertical-align: -1px; display: inline-block; margin-left: 2px;"><rect width="30" height="22" fill="#fff" stroke="#94a3b8" stroke-width="1" rx="1"/><rect y="3" width="30" height="3.5" fill="#0038b8"/><rect y="15.5" width="30" height="3.5" fill="#0038b8"/><polygon points="15,7 18.5,13.5 11.5,13.5" fill="none" stroke="#0038b8" stroke-width="1.2"/><polygon points="15,15 18.5,8.5 11.5,8.5" fill="none" stroke="#0038b8" stroke-width="1.2"/></svg>יום ירושלים (60)' 
-                },
-                parashot: { 1: "קדושים", 8: "אמור", 15: "בהר", 22: "בחוקותי", 29: "במדבר" },
-                memorials: {
-                  2: [{name: 'דני אנסבכר'}],
-                  3: [{name: 'יצחק וויל'}],
-                  7: [{name: 'דודנו חנון בר חנינה אתאלי', years: 40}],
-                  14: [{name: 'ישראל בן ידידיה אלתר הכהן (ביניאצקי)', years: 41}],
-                  28: [{name: 'סבתא רוזלה בת זוהרה', years: 64}]
-                },
-                anniversaries: {
-                  19: [{name: 'אורה ומאיר שריר', years: 4}],
-                  25: [{name: 'אסתר ואליסף גורי', years: 16}]
-                },
-                birthdays: {
-                  1: [{name: 'אפרת בוצחק', years: 37}, {name: 'יובל-הללי אתאלי', years: 11}],
-                  5: [{name: 'דניאל פיקאר'}],
-                  10: [{name: 'מרדכי גורי', years: 15}],
-                  16: [{name: 'אדיר בוצחק', years: 37}],
-                  20: [{name: 'רז-אברהם פרידמן', years: 5}],
-                  22: [{name: 'סא"ל ישי-דב ויסברג הלוי', years: 44}]
-                }
-              },
-              {
-                id: 'sivan', name: 'סיוון', year: 'תשפ"ז', gregorian: 'יוני - יולי 2027', startDay: 0, days: 30,
-                gregStart: new Date(2027, 5, 6),
-                holidays: { 6: 'חג השבועות' },
-                parashot: { 7: "נשא", 14: "בהעלותך", 21: "שלח", 28: "קרח" },
-                memorials: {
-                  2: [{name: 'יוסף בן לאה (MARCO) אתאלי', years: 12}],
-                  24: [{name: 'דודתנו מיריי-זוהרה בת רוזלה אתאלי', years: 36}]
-                },
-                anniversaries: {
-                  9: [{name: 'תמר ויוחאי בן הרוש', years: 5}]
-                },
-                birthdays: {
-                  5: [{name: 'עליזה-נעמי פיקאר', years: 59}],
-                  6: [{name: 'שלמה בלוך הלוי', years: 28}, {name: 'טלאור טמיר', years: 13}],
-                  8: [{name: 'שירה אברהמי', years: 48}],
-                  11: [{name: 'אחיה-אלחנן טמיר', years: 35}],
-                  12: [{name: 'כרמל אתאלי', years: 18}],
-                  13: [{name: 'סרן עמיחי-נריה-חיים אתאלי', years: 47}],
-                  16: [{name: 'רואי-ישראל טמיר', years: 2}],
-                  18: [{name: 'רעיה-שלוה פרידמן', years: 33}],
-                  20: [{name: 'כרמל ויסברג', years: 1}],
-                  22: [{name: 'נֹגַהּ בוצחק', years: 2}, {name: 'ינון טמיר', years: 18}],
-                  25: [{name: 'לאה טמיר', years: 30}],
-                  26: [{name: 'מלאכי הר זהב', years: 16}]
-                }
-              },
-              {
-                id: 'tamuz', name: 'תמוז', year: 'תשפ"ז', gregorian: 'יולי - אוגוסט 2027', startDay: 2, days: 29,
-                gregStart: new Date(2027, 6, 6),
-                holidays: { 17: 'צום י"ז בתמוז' },
-                parashot: { 5: "חקת", 12: "בלק", 19: "פנחס", 26: "מטות ומסעי" },
-                memorials: {
-                  4: [{name: 'שרלי-ראובן בן גמרה טוביאנה', years: 11}],
-                  11: [{name: 'דניאל רפאל גורי', years: 35}],
-                  21: [{name: 'רות בת כתריאל ורחל אלוש', years: 9}],
-                  25: [{name: 'סבתא אסתר בת עליזה אלוש', years: 56}]
-                },
-                anniversaries: {
-                  1: [{name: 'הדר ומרדכי פרץ', years: 1}],
-                  2: [{name: 'אביטל ובנימין בלוך', years: 45}],
-                  11: [{name: 'מריאן ומשה ריגל', years: 63}, {name: 'צופיה וישי ויסברג', years: 15}],
-                  12: [{name: 'טליה פיקאר'}]
-                },
-                birthdays: {
-                  14: [{name: 'שמואל רובכה', years: 18}],
-                  17: [{name: 'מאיה-אלה אתאלי', years: 8}, {name: 'עידו בוצחק', years: 7}, {name: 'דוד בן ישר'}],
-                  20: [{name: 'הודיה אקדם', years: 44}],
-                  21: [{name: 'דניאלה בן נעים', years: 84}],
-                  27: [{name: 'דוד היזמי', years: 36}],
-                  28: [{name: 'שלמה-צבי פרידמן', years: 38}],
-                  29: [{name: 'נעם-מרים אתאלי', years: 23}]
-                }
-              },
-              {
-                id: 'av', name: 'אב', year: 'תשפ"ז', gregorian: 'אוגוסט - ספטמבר 2027', startDay: 3, days: 30,
-                gregStart: new Date(2027, 7, 4),
-                holidays: { 9: 'צום ט׳ באב', 15: 'ט"ו באב' },
-                parashot: { 4: "דברים", 11: "ואתחנן", 18: "עקב", 25: "ראה" },
-                memorials: {
-                  1: [{name: 'חווה-מוניק בת קלייר אלוש', years: 1}],
-                  19: [{name: 'סבא מסעוד בן כלפלה אלוש', years: 85}],
-                  20: [{name: 'אבינו יצחק-דוד בן מנחם-מנדל הי"ד גולדברג', years: 85}],
-                  27: [{name: 'דודתנו לאה-מגלי בת רוזה אתאלי', years: 21}]
-                },
-                anniversaries: {
-                  16: [{name: 'מיטל ודוד רובכה', years: 19}],
-                  23: [{name: 'לאה ומשה טמיר', years: 6}],
-                  24: [{name: 'שרה ונחליאל אתאלי', years: 43}]
-                },
-                birthdays: {
-                  3: [{name: 'נֹעָה היזמי', years: 33}],
-                  10: [{name: 'דפנה מרזל', years: 34}, {name: 'אריאל ריגל', years: 62}],
-                  11: [{name: 'בנימין בלוך הלוי', years: 69}],
-                  16: [{name: 'כרמל פרץ', years: 15}, {name: 'אריאל טמיר', years: 5}],
-                  20: [{name: 'אביגיל רובכה', years: 12}],
-                  21: [{name: 'זיו-יוסף מרזל', years: 9}],
-                  22: [{name: 'סבא יוסף', years: 88}],
-                  25: [{name: 'שילה טמיר', years: 3}],
-                  27: [{name: 'אליסף-חן גורי', years: 39}, {name: 'בניהו גורי', years: 11}]
-                }
-              },
-              {
-                id: 'elul', name: 'אלול', year: 'תשפ"ז', gregorian: 'ספטמבר - אוקטובר 2027', startDay: 5, days: 29,
-                gregStart: new Date(2027, 8, 3),
-                holidays: {},
-                parashot: { 2: "שופטים", 9: "כי תצא", 16: "כי תבוא", 23: "נצבים וילך" },
-                memorials: {
-                  3: [{name: 'מרן הראי"ה קוק זצ"ל', years: 92}],
-                  10: [{name: 'ROLAND CHEMLA (פרדג בן חגילה)', years: 11}],
-                  12: [{name: 'דודנו נסים בן פרדג EDOUARD כליפא'}],
-                  20: [{name: 'אסתר-קלודין בת ישראל הכהן ומאשה', years: 1}]
-                },
-                anniversaries: {
-                  2: [{name: 'אלישבע וערן טמיר', years: 37}],
-                  9: [{name: 'אתאל וחנן כהן', years: 15}],
-                  15: [{name: 'עליזה ואבי פיקאר', years: 37}],
-                  19: [{name: 'לאה ויוסף אתאלי', years: 67}],
-                  25: [{name: 'נטע ואיתן אתאלי', years: 6}]
-                },
-                birthdays: {
-                  1: [{name: 'נועם ויסברג הלוי', years: 7}],
-                  2: [{name: 'עדי פרץ', years: 5}],
-                  4: [{name: 'נחליאל-יצחק אתאלי', years: 66}],
-                  9: [{name: 'נחמה בלוך', years: 27}],
-                  10: [{name: 'אפי ברק', years: 64}],
-                  19: [{name: 'לביא בוצחק', years: 13}],
-                  21: [{name: 'הרב סרן דוד הר זהב', years: 57}],
-                  22: [{name: 'אתאל כהן', years: 42}, {name: 'אלישע רובכה', years: 7}],
-                  23: [{name: 'אלחנן-אהרן אתאלי הי"ד', years: 62}],
-                  24: [{name: 'פינחס-אליה לב', years: 59}],
-                  26: [{name: 'ארז-שלום דניאלי', years: 1}],
-                  29: [{name: 'אביטל בלוך', years: 65}]
-                }
-              }
-            ];
+        // טעינת הספרים מהזיכרון המקומי או שימוש בברירת המחדל (v3 - כל 87 הספרים בחדר אלחנן)
+        let books = JSON.parse(localStorage.getItem('myHomeLibrary_v3')) || defaultBooks;
 
-            const hebrewGematria = {
-                1: 'א׳', 2: 'ב׳', 3: 'ג׳', 4: 'ד׳', 5: 'ה׳', 6: 'ו׳', 7: 'ז׳', 8: 'ח׳', 9: 'ט׳', 10: 'י׳',
-                11: 'י״א', 12: 'י״ב', 13: 'י״ג', 14: 'י״ד', 15: 'ט״ו', 16: 'ט״ז', 17: 'י״ז', 18: 'י״ח', 19: 'י״ט', 20: 'כ׳',
-                21: 'כ״א', 22: 'כ״ב', 23: 'כ״ג', 24: 'כ״ד', 25: 'כ״ה', 26: 'כ״ו', 27: 'כ״ז', 28: 'כ״ח', 29: 'כ״ט', 30: 'ל׳'
-            };
+        // שמירה בזיכרון המקומי
+        function persistData() {
+            localStorage.setItem('myHomeLibrary_v3', JSON.stringify(books));
+            updateFilters();
+            updateStats();
+            renderLibrary();
+        }
 
-            const container = document.getElementById('calendar-container');
-            const jumpButtonsContainer = document.getElementById('jump-buttons-container');
+        // הצגת הודעה זמנית למשתמש
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
 
-            // Determine current active month based on today's date
-            const today = new Date();
-            let currentActiveMonthId = 'tshri'; // Default fallback
+        // עדכון הסטטיסטיקה בראש העמוד
+        function updateStats() {
+            const roomsCount = new Set(books.map(b => b.room)).size;
+            const wallsCount = new Set(books.map(b => `${b.room}-${b.wall || ''}`)).size;
+            const shelvesCount = new Set(books.map(b => `${b.room}-${b.wall || ''}-${b.shelf}`)).size;
+            document.getElementById('statsText').textContent = 
+                `${books.length} ספרים • ${roomsCount} חדרים • ${wallsCount} קירות • ${shelvesCount} מדפים`;
+        }
 
-            monthsData.forEach(month => {
-                const endDate = new Date(month.gregStart);
-                endDate.setDate(endDate.getDate() + month.days);
-                if (today >= month.gregStart && today < endDate) {
-                    currentActiveMonthId = month.id;
-                }
+        // עדכון תפריטי הסינון והשלמה אוטומטית (Datalists)
+        function updateFilters() {
+            const roomFilter = document.getElementById('roomFilter');
+            const wallFilter = document.getElementById('wallFilter');
+            const shelfFilter = document.getElementById('shelfFilter');
+            const roomsList = document.getElementById('roomsList');
+            const wallsList = document.getElementById('wallsList');
+            const shelvesList = document.getElementById('shelvesList');
+
+            const currentRoom = roomFilter.value;
+            const currentWall = wallFilter.value;
+            const currentShelf = shelfFilter.value;
+
+            const uniqueRooms = [...new Set(books.map(b => b.room))].sort();
+            
+            // עדכון סינון חדרים
+            roomFilter.innerHTML = '<option value="">כל החדרים</option>';
+            roomsList.innerHTML = '';
+            uniqueRooms.forEach(room => {
+                roomFilter.innerHTML += `<option value="${escapeHtml(room)}" ${room === currentRoom ? 'selected' : ''}>${escapeHtml(room)}</option>`;
+                roomsList.innerHTML += `<option value="${escapeHtml(room)}">`;
             });
 
-            monthsData.forEach((month, index) => {
-                // Create jump navigation button
-                const btn = document.createElement('button');
-                btn.className = `jump-btn ${month.id === currentActiveMonthId ? 'active' : ''}`;
-                btn.innerText = month.name;
-                btn.onclick = () => {
-                    const targetPage = document.getElementById(`month-page-${month.id}`);
-                    if (targetPage) {
-                        targetPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        document.querySelectorAll('.jump-btn').forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                    }
-                };
-                jumpButtonsContainer.appendChild(btn);
+            // עדכון סינון קירות (לפי החדר שנבחר אם יש כזה)
+            const filteredBooksForWalls = currentRoom ? books.filter(b => b.room === currentRoom) : books;
+            const uniqueWalls = [...new Set(filteredBooksForWalls.map(b => b.wall || 'כללי'))].sort();
 
-                // Render calendar page
-                const page = document.createElement('div');
-                page.className = 'calendar-page';
-                page.id = `month-page-${month.id}`;
+            wallFilter.innerHTML = '<option value="">כל הקירות</option>';
+            wallsList.innerHTML = '';
+            uniqueWalls.forEach(wall => {
+                wallFilter.innerHTML += `<option value="${escapeHtml(wall)}" ${wall === currentWall ? 'selected' : ''}>${escapeHtml(wall)}</option>`;
+                wallsList.innerHTML += `<option value="${escapeHtml(wall)}">`;
+            });
 
-                const monthBaseKey = month.name.startsWith('אדר') ? 'אדר' : month.name;
-                const symbolInfo = monthSymbols[monthBaseKey] || { label: '', svg: '' };
-                const quoteInfo = monthQuotes[monthBaseKey] || { text: '', source: '' };
+            // עדכון סינון מדפים (לפי החדר והקיר שנבחרו)
+            const filteredBooksForShelves = filteredBooksForWalls.filter(b => !currentWall || (b.wall || 'כללי') === currentWall);
+            const uniqueShelves = [...new Set(filteredBooksForShelves.map(b => b.shelf))].sort();
 
-                const header = document.createElement('div');
-                header.className = 'page-header';
-                header.innerHTML = `
-                    <div class="header-title-container">
-                        <h1><span class="month-name">${month.name}</span> <span class="year">${month.year}</span></h1>
-                        <div class="gregorian-months">${month.gregorian}</div>
-                    </div>
-                    <div class="quote-box">
-                        <span class="quote-text">${quoteInfo.text}</span>
-                        <span class="quote-source">${quoteInfo.source}</span>
-                    </div>
-                    <div class="month-symbol-container" title="${symbolInfo.label}">
-                        ${symbolInfo.svg}
+            shelfFilter.innerHTML = '<option value="">כל המדפים</option>';
+            shelvesList.innerHTML = '';
+            uniqueShelves.forEach(shelf => {
+                shelfFilter.innerHTML += `<option value="${escapeHtml(shelf)}" ${shelf === currentShelf ? 'selected' : ''}>${escapeHtml(shelf)}</option>`;
+                shelvesList.innerHTML += `<option value="${escapeHtml(shelf)}">`;
+            });
+        }
+
+        function onRoomFilterChange() {
+            document.getElementById('wallFilter').value = '';
+            document.getElementById('shelfFilter').value = '';
+            updateFilters();
+            renderLibrary();
+        }
+
+        function onWallFilterChange() {
+            document.getElementById('shelfFilter').value = '';
+            updateFilters();
+            renderLibrary();
+        }
+
+        // קבלת הספרים לפי הסינון והחיפוש הפעילים
+        function getFilteredBooks() {
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const roomFilter = document.getElementById('roomFilter').value;
+            const wallFilter = document.getElementById('wallFilter').value;
+            const shelfFilter = document.getElementById('shelfFilter').value;
+
+            return books.filter(book => {
+                const bookWall = book.wall || 'כללי';
+                const matchesRoom = !roomFilter || book.room === roomFilter;
+                const matchesWall = !wallFilter || bookWall === wallFilter;
+                const matchesShelf = !shelfFilter || book.shelf === shelfFilter;
+                const matchesSearch = !searchQuery || 
+                    book.title.toLowerCase().includes(searchQuery) ||
+                    book.author.toLowerCase().includes(searchQuery) ||
+                    book.room.toLowerCase().includes(searchQuery) ||
+                    bookWall.toLowerCase().includes(searchQuery) ||
+                    book.shelf.toLowerCase().includes(searchQuery);
+                return matchesRoom && matchesWall && matchesShelf && matchesSearch;
+            });
+        }
+
+        function getActiveFilterDescription() {
+            const searchQuery = document.getElementById('searchInput').value.trim();
+            const roomFilter = document.getElementById('roomFilter').value;
+            const wallFilter = document.getElementById('wallFilter').value;
+            const shelfFilter = document.getElementById('shelfFilter').value;
+            const parts = [roomFilter, wallFilter, shelfFilter].filter(Boolean);
+            if (searchQuery) parts.push(`חיפוש: "${searchQuery}"`);
+            return parts.join(' • ');
+        }
+
+        // רינדור הספרייה בהיררכיה: חדר > קיר (כיוון) > מדף > ספרים
+        function renderLibrary() {
+            const container = document.getElementById('libraryContainer');
+            const filtered = getFilteredBooks();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 border-dashed">
+                        <svg class="mx-auto h-12 w-12 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-slate-900">לא נמצאו ספרים</h3>
+                        <p class="mt-1 text-sm text-slate-500">נסה לשנות את החיפוש או הוסף ספר חדש לספרייה.</p>
                     </div>
                 `;
-                page.appendChild(header);
+                return;
+            }
 
-                const grid = document.createElement('div');
-                grid.className = 'calendar-grid';
-
-                const weekdays = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
-                weekdays.forEach(day => {
-                    const el = document.createElement('div');
-                    el.className = 'weekday-header';
-                    el.innerText = day;
-                    grid.appendChild(el);
-                });
-
-                for (let i = 0; i < month.startDay; i++) {
-                    const empty = document.createElement('div');
-                    empty.className = 'day-cell empty';
-                    grid.appendChild(empty);
-                }
-
-                for (let d = 1; d <= month.days; d++) {
-                    const cell = document.createElement('div');
-                    cell.className = 'day-cell';
-                    
-                    const currentGreg = new Date(month.gregStart);
-                    currentGreg.setDate(month.gregStart.getDate() + (d - 1));
-
-                    const isToday = currentGreg.getDate() === today.getDate() &&
-                                    currentGreg.getMonth() === today.getMonth() &&
-                                    currentGreg.getFullYear() === today.getFullYear();
-
-                    if (isToday) {
-                        cell.classList.add('today-highlight');
-                    }
-                    
-                    const hebrewDate = hebrewGematria[d];
-                    const gregDateStr = `${currentGreg.getDate()}`;
-                    
-                    const holidayHTML = month.holidays[d] ? `<div class="holiday">${month.holidays[d]}</div>` : '';
-                    const parashaHTML = (month.parashot && month.parashot[d]) ? `<div class="parasha">פרשת ${month.parashot[d]}</div>` : '';
-
-                    let eventsHTML = '';
-                    const hasMemorials = month.memorials && month.memorials[d];
-                    const hasAnniversaries = month.anniversaries && month.anniversaries[d];
-                    const hasBirthdays = month.birthdays && month.birthdays[d];
-
-                    if (hasMemorials || hasAnniversaries || hasBirthdays) {
-                        eventsHTML = '<div class="events-container">';
-                        
-                        if (hasBirthdays) {
-                            month.birthdays[d].forEach(bday => {
-                                const yearsStr = (bday.years !== undefined && bday.years !== null) ? ` <span class="years-count">(${bday.years})</span>` : '';
-                                eventsHTML += `<span class="event-badge birthday-badge" title="יום הולדת: ${bday.name}">🎂 ${bday.name}${yearsStr}</span>`;
-                            });
-                        }
-
-                        if (hasAnniversaries) {
-                            month.anniversaries[d].forEach(ann => {
-                                const yearsStr = (ann.years !== undefined && ann.years !== null) ? ` <span class="years-count">(${ann.years})</span>` : '';
-                                eventsHTML += `<span class="event-badge anniversary-badge" title="יום נישואין: ${ann.name}">💍 ${ann.name}${yearsStr}</span>`;
-                            });
-                        }
-                        
-                        if (hasMemorials) {
-                            month.memorials[d].forEach(mem => {
-                                const yearsStr = (mem.years !== undefined && mem.years !== null) ? ` <span class="years-count">(${mem.years})</span>` : '';
-                                eventsHTML += `<span class="event-badge memorial-badge" title="יום זיכרון: ${mem.name}">✡ ${mem.name}${yearsStr}</span>`;
-                            });
-                        }
-                        
-                        eventsHTML += '</div>';
-                    }
-
-                    const isShabbat = (month.startDay + d - 1) % 7 === 6;
-                    if (isShabbat) {
-                        cell.classList.add('shabbat');
-                    }
-
-                    const todayBadgeHTML = isToday ? `<span class="today-badge">📍 היום</span>` : '';
-
-                    cell.innerHTML = `
-                        <div class="date-row">
-                            <span class="hebrew-date">${hebrewDate}</span>
-                            ${todayBadgeHTML}
-                            <span class="gregorian-date">${gregDateStr}</span>
-                        </div>
-                        ${holidayHTML}
-                        ${eventsHTML}
-                        ${parashaHTML}
-                    `;
-                    grid.appendChild(cell);
-                }
-
-                const totalCells = month.startDay + month.days;
-                const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
-                for (let i = 0; i < remaining; i++) {
-                    const empty = document.createElement('div');
-                    empty.className = 'day-cell empty';
-                    grid.appendChild(empty);
-                }
-
-                page.appendChild(grid);
-                container.appendChild(page);
-
-                // הוספת עמוד ריק בין חודש לחודש (למעט אחרי החודש האחרון)
-                if (index < monthsData.length - 1) {
-                    const blankPage = document.createElement('div');
-                    blankPage.className = 'blank-page';
-
-                    // שילוב התמונה בעמוד שבין תשרי לחשוון
-                    if (month.id === 'tshri') {
-                        blankPage.classList.add('has-image');
-                        const img = document.createElement('img');
-                        img.src = 'Gemini_Generated_Image_ejcvhmejcvhmejcv.jpg';
-                        img.alt = 'חלוצים נוטעים עצים - קרן קימת לישראל';
-                        img.className = 'blank-page-image';
-                        // גיבוי למקרה שהקובץ המקומי לא נטען בסביבת התצוגה
-                        img.onerror = function() {
-                            this.onerror = null;
-                            this.src = 'https://placehold.co/1122x793/f8fafc/334155?text=Gemini_Generated_Image_ejcvhmejcvhmejcv.jpg';
-                        };
-                        blankPage.appendChild(img);
-                    }
-
-                    container.appendChild(blankPage);
-                }
+            // קיבוץ לפי חדר -> קיר -> מדף
+            const grouped = {};
+            filtered.forEach(book => {
+                const wall = book.wall || 'כללי';
+                if (!grouped[book.room]) grouped[book.room] = {};
+                if (!grouped[book.room][wall]) grouped[book.room][wall] = {};
+                if (!grouped[book.room][wall][book.shelf]) grouped[book.room][wall][book.shelf] = [];
+                grouped[book.room][wall][book.shelf].push(book);
             });
 
-            // Automatically scroll to the current month upon landing (showing full month page)
-            setTimeout(() => {
-                const targetPage = document.getElementById(`month-page-${currentActiveMonthId}`);
-                if (targetPage) {
-                    targetPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            let html = '';
+            // מיון חדרים אלפביתי
+            Object.keys(grouped).sort().forEach(room => {
+                const walls = grouped[room];
+                const roomBookCount = Object.values(walls).reduce((acc, shelves) => 
+                    acc + Object.values(shelves).reduce((sAcc, arr) => sAcc + arr.length, 0), 0);
+
+                html += `
+                    <section class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                        <!-- כותרת החדר -->
+                        <div class="bg-rose-950 text-white px-5 py-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                                <h2 class="text-lg font-bold">חדר: ${escapeHtml(room)}</h2>
+                            </div>
+                            <span class="text-xs font-medium bg-rose-800/60 text-rose-100 border border-rose-700/60 px-2.5 py-1 rounded-full">
+                                ${roomBookCount} ספרים
+                            </span>
+                        </div>
+                        
+                        <!-- רשימת הקירות בחדר -->
+                        <div class="divide-y divide-stone-200">
+                `;
+
+                Object.keys(walls).sort().forEach(wall => {
+                    const shelves = walls[wall];
+                    const wallBookCount = Object.values(shelves).reduce((acc, arr) => acc + arr.length, 0);
+
+                    html += `
+                        <div>
+                            <!-- כותרת הקיר (כיוון) -->
+                            <div class="bg-stone-100/80 px-5 py-2.5 border-b border-stone-200 flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-stone-700 font-bold text-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <span>${escapeHtml(wall)}</span>
+                                </div>
+                                <span class="text-xs text-stone-500">${wallBookCount} ספרים</span>
+                            </div>
+
+                            <!-- רשימת המדפים בקיר -->
+                            <div class="divide-y divide-stone-100">
+                    `;
+
+                    Object.keys(shelves).sort().forEach(shelf => {
+                        const shelfBooks = shelves[shelf];
+                        html += `
+                            <div class="p-5">
+                                <!-- כותרת המדף -->
+                                <div class="flex items-center gap-2 mb-3 text-sm font-semibold text-rose-900 bg-rose-50/80 inline-flex px-3 py-1 rounded-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                    </svg>
+                                    <span>${escapeHtml(shelf)}</span>
+                                    <span class="text-rose-500 font-normal text-xs">(${shelfBooks.length})</span>
+                                </div>
+
+                                <!-- כרטיסיות הספרים במדף -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        `;
+
+                        shelfBooks.sort((a, b) => a.title.localeCompare(b.title)).forEach(book => {
+                            html += `
+                                <div class="group flex items-start justify-between p-2.5 rounded-xl border border-stone-200/70 bg-stone-50/60 hover:bg-rose-50/40 hover:border-rose-200 transition-colors">
+                                    <div class="min-w-0 flex-1 pl-2">
+                                        <h4 class="font-bold text-stone-800 text-xs truncate" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h4>
+                                        <p class="text-[11px] text-stone-500 mt-0.5 truncate" title="${escapeHtml(book.author)}">${escapeHtml(book.author)}</p>
+                                    </div>
+                                    <div class="flex items-center gap-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <button onclick="openEditModal('${book.id}')" title="ערוך ספר" class="p-1.5 text-stone-400 hover:text-rose-900 hover:bg-rose-100 rounded-lg transition-colors">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                            </svg>
+                                        </button>
+                                        <button onclick="openDeleteModal('${book.id}')" title="מחק ספר" class="p-1.5 text-stone-400 hover:text-red-700 hover:bg-red-100 rounded-lg transition-colors">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        html += `
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // פתיחת חלון הוספה
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'הוספת ספר חדש';
+            document.getElementById('bookForm').reset();
+            document.getElementById('bookId').value = '';
+            const modal = document.getElementById('bookModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('bookTitle').focus();
+        }
+
+        // פתיחת חלון עריכה
+        function openEditModal(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+            document.getElementById('modalTitle').textContent = 'עריכת פרטי ספר';
+            document.getElementById('bookId').value = book.id;
+            document.getElementById('bookTitle').value = book.title;
+            document.getElementById('bookAuthor').value = book.author;
+            document.getElementById('bookRoom').value = book.room;
+            document.getElementById('bookWall').value = book.wall || 'כללי';
+            document.getElementById('bookShelf').value = book.shelf;
+            const modal = document.getElementById('bookModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // סגירת חלון
+        function closeModal() {
+            const modal = document.getElementById('bookModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // שמירת ספר (חדש או ערוך)
+        function saveBook(event) {
+            event.preventDefault();
+            const id = document.getElementById('bookId').value;
+            const title = document.getElementById('bookTitle').value.trim();
+            const author = document.getElementById('bookAuthor').value.trim();
+            const room = document.getElementById('bookRoom').value.trim();
+            const wall = document.getElementById('bookWall').value.trim();
+            const shelf = document.getElementById('bookShelf').value.trim();
+
+            if (id) {
+                const index = books.findIndex(b => b.id === id);
+                if (index !== -1) {
+                    books[index] = { id, title, author, room, wall, shelf };
+                    showToast('הספר עודכן בהצלחה');
                 }
-            }, 100);
+            } else {
+                const newBook = {
+                    id: Date.now().toString(),
+                    title,
+                    author,
+                    room,
+                    wall,
+                    shelf
+                };
+                books.push(newBook);
+                showToast('הספר נוסף לספרייה');
+            }
+
+            closeModal();
+            persistData();
+        }
+
+        // אישור ומחיקת ספר
+        let pendingDeleteBookId = null;
+
+        function openDeleteModal(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+            pendingDeleteBookId = id;
+            document.getElementById('deleteBookTitle').textContent = `"${book.title}"`;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteBookId = null;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteBook() {
+            if (!pendingDeleteBookId) return;
+            books = books.filter(b => b.id !== pendingDeleteBookId);
+            closeDeleteModal();
+            showToast('הספר הוסר מהספרייה');
+            persistData();
+        }
+
+        // ייצוא נתונים לקובץ JSON
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(books, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "home_library_backup.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+            showToast('קובץ הגיבוי הורד בהצלחה');
+        }
+
+        // מיון ספרים לפי א"ב עברי, כאשר ספרים לועזיים מופיעים בסוף
+        function sortBooksHebrewFirst(list) {
+            const isHebrew = (str) => /^[\u0590-\u05FF]/.test((str || '').trim());
+            return [...list].sort((a, b) => {
+                const aHeb = isHebrew(a.title);
+                const bHeb = isHebrew(b.title);
+                if (aHeb && !bHeb) return -1;
+                if (!aHeb && bHeb) return 1;
+                if (aHeb && bHeb) {
+                    return a.title.trim().localeCompare(b.title.trim(), 'he');
+                }
+                return a.title.trim().localeCompare(b.title.trim(), 'en', { sensitivity: 'base' });
+            });
+        }
+
+        // טיפול בלחיצה על כפתור PDF (תפריט בחירה כשיש סינון פעיל, או הורדה ישירה של הכל)
+        function handlePdfButtonClick(event) {
+            event.stopPropagation();
+            const filterDesc = getActiveFilterDescription();
+            const menu = document.getElementById('pdfMenu');
+
+            if (!filterDesc) {
+                exportPDF(false);
+                return;
+            }
+
+            const filteredCount = getFilteredBooks().length;
+            document.getElementById('pdfFilteredSubtitle').textContent = `${filterDesc} (${filteredCount} ספרים)`;
+            document.getElementById('pdfAllSubtitle').textContent = `${books.length} ספרים בכל החדרים`;
+            menu.classList.toggle('hidden');
+        }
+
+        function closePdfMenu() {
+            const menu = document.getElementById('pdfMenu');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.getElementById('pdfDropdownWrapper');
+            if (wrapper && !wrapper.contains(event.target)) {
+                closePdfMenu();
+            }
         });
+
+        // הורדת טבלת ספרים מסודרת לפי א"ב כקובץ PDF (רינדור טבעי ב-Canvas למניעת חיבור מילים בעברית)
+        async function exportPDF(filteredOnly = false) {
+            if (typeof html2pdf === 'undefined' && !(window.jspdf && window.jspdf.jsPDF) && typeof window.jsPDF === 'undefined') {
+                showToast('שגיאה בטעינת ספריית ה-PDF');
+                return;
+            }
+
+            const sourceBooks = filteredOnly ? getFilteredBooks() : books;
+            if (sourceBooks.length === 0) {
+                showToast('אין ספרים להורדה בסינון הנוכחי');
+                return;
+            }
+
+            showToast('מכין קובץ PDF...');
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (e) {}
+            }
+
+            const filterDesc = filteredOnly ? getActiveFilterDescription() : '';
+            const sorted = sortBooksHebrewFirst(sourceBooks);
+            const today = new Date().toLocaleDateString('he-IL');
+            const headingTitle = filterDesc
+                ? `הספרייה הביתית שלי — ${filterDesc}`
+                : 'הספרייה הביתית שלי — רשימת ספרים לפי א"ב';
+
+            const W = 794;
+            const H = 1123;
+            const SCALE = 2;
+            const marginX = 36;
+            const marginTop = 36;
+            const marginBottom = 38;
+            const contentW = W - marginX * 2;
+            const headerRowH = 28;
+            const lineH = 15;
+            const cellPadY = 7;
+
+            const cols = [
+                { key: 'num', label: '#', width: 36, align: 'center', fontSize: 10.5, color: '#64748b' },
+                { key: 'title', label: 'שם הספר', width: 236, align: 'right', bold: true, fontSize: 11.5, color: '#0f172a' },
+                { key: 'author', label: 'מחבר', width: 170, align: 'right', fontSize: 10.5, color: '#475569' },
+                { key: 'room', label: 'חדר', width: 90, align: 'right', fontSize: 10.5, color: '#1e293b' },
+                { key: 'wall', label: 'קיר', width: 80, align: 'right', fontSize: 10.5, color: '#1e293b' },
+                { key: 'shelf', label: 'מדף', width: 110, align: 'right', fontSize: 10.5, color: '#1e293b' }
+            ];
+
+            function wrapCanvasText(ctx, text, maxW) {
+                const str = String(text || '').trim();
+                if (!str) return [''];
+                const words = str.split(/\s+/);
+                const lines = [];
+                let line = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    const test = line + ' ' + words[i];
+                    if (ctx.measureText(test).width <= maxW) {
+                        line = test;
+                    } else {
+                        lines.push(line);
+                        line = words[i];
+                    }
+                }
+                lines.push(line);
+                return lines;
+            }
+
+            function createPageCanvas() {
+                const c = document.createElement('canvas');
+                c.width = W * SCALE;
+                c.height = H * SCALE;
+                const ctx = c.getContext('2d');
+                ctx.scale(SCALE, SCALE);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, W, H);
+                return { canvas: c, ctx };
+            }
+
+            function drawReportHeader(ctx) {
+                const rightX = W - marginX;
+                const leftX = marginX;
+                ctx.save();
+                ctx.direction = 'rtl';
+                ctx.textBaseline = 'alphabetic';
+
+                ctx.font = '700 17px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#1e293b';
+                ctx.textAlign = 'right';
+                ctx.fillText(headingTitle, rightX, marginTop + 18);
+
+                ctx.font = '400 10.5px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#64748b';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${sorted.length} ספרים • ${today}`, leftX, marginTop + 18);
+
+                ctx.strokeStyle = '#881337';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(leftX, marginTop + 28);
+                ctx.lineTo(rightX, marginTop + 28);
+                ctx.stroke();
+                ctx.restore();
+                return marginTop + 40;
+            }
+
+            function drawTableHeader(ctx, y) {
+                let xRight = W - marginX;
+                ctx.save();
+                ctx.fillStyle = '#fff1f2';
+                ctx.fillRect(marginX, y, contentW, headerRowH);
+                ctx.strokeStyle = '#d6d3d1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(marginX, y, contentW, headerRowH);
+
+                ctx.font = '700 11px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#4c0519';
+                ctx.textBaseline = 'middle';
+                ctx.direction = 'rtl';
+
+                cols.forEach((col, i) => {
+                    if (i > 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(xRight, y);
+                        ctx.lineTo(xRight, y + headerRowH);
+                        ctx.stroke();
+                    }
+                    if (col.align === 'center') {
+                        ctx.textAlign = 'center';
+                        ctx.fillText(col.label, xRight - col.width / 2, y + headerRowH / 2);
+                    } else {
+                        ctx.textAlign = 'right';
+                        ctx.fillText(col.label, xRight - 8, y + headerRowH / 2);
+                    }
+                    xRight -= col.width;
+                });
+                ctx.restore();
+                return y + headerRowH;
+            }
+
+            const pages = [];
+            let current = createPageCanvas();
+            let y = drawReportHeader(current.ctx);
+            y = drawTableHeader(current.ctx, y);
+
+            const maxRowBottom = H - marginBottom - 20;
+
+            sorted.forEach((book, idx) => {
+                const rowData = {
+                    num: String(idx + 1),
+                    title: book.title || '',
+                    author: book.author || '',
+                    room: book.room || '',
+                    wall: (book.wall || 'כללי').replace(/^קיר\s+/, ''),
+                    shelf: book.shelf || ''
+                };
+
+                const wrappedCols = cols.map(col => {
+                    current.ctx.font = `${col.bold ? '700' : '400'} ${col.fontSize}px "Heebo", Arial, sans-serif`;
+                    return wrapCanvasText(current.ctx, rowData[col.key], col.width - 16);
+                });
+                const maxLines = Math.max(...wrappedCols.map(lines => lines.length));
+                const rowH = Math.max(24, maxLines * lineH + cellPadY * 2);
+
+                if (y + rowH > maxRowBottom) {
+                    pages.push(current);
+                    current = createPageCanvas();
+                    y = drawTableHeader(current.ctx, marginTop);
+                }
+
+                const ctx = current.ctx;
+                ctx.save();
+                ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+                ctx.fillRect(marginX, y, contentW, rowH);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(marginX, y, contentW, rowH);
+
+                let xRight = W - marginX;
+                cols.forEach((col, cIdx) => {
+                    if (cIdx > 0) {
+                        ctx.beginPath();
+                        ctx.moveTo(xRight, y);
+                        ctx.lineTo(xRight, y + rowH);
+                        ctx.stroke();
+                    }
+                    const lines = wrappedCols[cIdx];
+                    const totalTextH = lines.length * lineH;
+                    const startY = y + (rowH - totalTextH) / 2 + lineH / 2;
+
+                    ctx.font = `${col.bold ? '700' : '400'} ${col.fontSize}px "Heebo", Arial, sans-serif`;
+                    ctx.fillStyle = col.color;
+                    ctx.textBaseline = 'middle';
+
+                    lines.forEach((lineText, lIdx) => {
+                        const hasHebrew = /[\u0590-\u05FF]/.test(lineText);
+                        ctx.direction = hasHebrew ? 'rtl' : 'ltr';
+                        const lineY = startY + lIdx * lineH;
+                        if (col.align === 'center') {
+                            ctx.textAlign = 'center';
+                            ctx.fillText(lineText, xRight - col.width / 2, lineY);
+                        } else {
+                            ctx.textAlign = 'right';
+                            ctx.fillText(lineText, xRight - 8, lineY);
+                        }
+                    });
+                    xRight -= col.width;
+                });
+                ctx.restore();
+                y += rowH;
+            });
+
+            pages.push(current);
+
+            // הוספת מספרי עמודים בתחתית כל עמוד
+            const totalPages = pages.length;
+            pages.forEach((page, pIdx) => {
+                const ctx = page.ctx;
+                ctx.save();
+                ctx.direction = 'rtl';
+                ctx.font = '400 10px "Heebo", Arial, sans-serif';
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'center';
+                ctx.fillText(`עמוד ${pIdx + 1} מתוך ${totalPages}`, W / 2, H - 18);
+                ctx.restore();
+            });
+
+            const filename = filteredOnly ? 'home_library_filtered_az.pdf' : 'home_library_books_az.pdf';
+            const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+
+            if (JsPdfCtor) {
+                const doc = new JsPdfCtor({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+                pages.forEach((page, pIdx) => {
+                    if (pIdx > 0) doc.addPage();
+                    const imgData = page.canvas.toDataURL('image/jpeg', 0.96);
+                    doc.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+                });
+                doc.save(filename);
+                showToast('קובץ ה-PDF הורד בהצלחה');
+                return;
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.style.margin = '0';
+            wrapper.style.padding = '0';
+            pages.forEach((page, pIdx) => {
+                const img = document.createElement('img');
+                img.src = page.canvas.toDataURL('image/jpeg', 0.96);
+                img.style.width = '210mm';
+                img.style.height = '297mm';
+                img.style.display = 'block';
+                if (pIdx < pages.length - 1) {
+                    img.style.pageBreakAfter = 'always';
+                }
+                wrapper.appendChild(img);
+            });
+
+            html2pdf().set({
+                margin: 0,
+                filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(wrapper).save().then(() => {
+                showToast('קובץ ה-PDF הורד בהצלחה');
+            });
+        }
+
+        // פונקציית עזר למניעת XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // גלילה חלקה למעלה
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // הצגה/הסתרה של כפתור חזרה למעלה לפי הגלילה
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 250) {
+                btn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                btn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // אתחול ראשוני
+        window.onload = function() {
+            updateFilters();
+            updateStats();
+            renderLibrary();
+        };
     </script>
-</body>
-</html>
+
+</body></html>
